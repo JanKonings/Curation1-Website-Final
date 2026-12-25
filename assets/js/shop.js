@@ -283,7 +283,7 @@ $(document).ready(function() {
         let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
 
         // Check if item with same waist + inseam exists
-        const existingItemIndex = cartItems.findIndex(item => item.waist === waist && item.inseam === inseam);
+        const existingItemIndex = cartItems.findIndex(item => !item.productKey && item.waist === waist && item.inseam === inseam && (item.mode || "premade") === (isPreorderMode ? "preorder" : "premade"));
 
         if (existingItemIndex !== -1) {
             // If item exists, just increase quantity

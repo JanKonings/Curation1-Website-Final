@@ -4,29 +4,48 @@ body {
     background-color: var(--color-bg);
 }
 
+.aboutPage {
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-top: var(--header-height);
+    display: grid;
+    place-items: center;
+}
+
 .letterContainer {
-    width: 100%;
-    height: 600px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    width: min(100%, 900px, calc(100vh - var(--header-height)));
+    width: min(100%, 900px, calc(100svh - var(--header-height)));
+    aspect-ratio: 1;
     position: relative;
+    /* Center the visible envelope rather than its transparent artwork canvas. */
+    transform: translate(-1.5%, calc(-6.1% - var(--header-height) / 2));
 }
 
 #letterImg {
-    width: 900px;
-    margin-right: 30px;
-    overflow-x: hidden;
+    display: block;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
 }
 
 .letterBox {
-    bottom: 26.7%;
-    width: 57.2%;
-    height: 36.7%;
-    cursor: pointer;
-    overflow: hidden;
     position: absolute;
+    left: 23%;
+    top: 37%;
+    width: 57%;
+    height: 38%;
+    cursor: pointer;
+    background: transparent;
+    border: none;
+    padding: 0;
+    z-index: 2;
+    touch-action: manipulation;
+}
+
+.letterBox:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 3px;
 }
 
 .aboutUsModal {
@@ -34,11 +53,15 @@ body {
     justify-content: center;
     align-items: center;
     position: fixed;
-    z-index: 1;
+    /* Leave the shared fixed navigation outside the letter's click-away area. */
+    z-index: 4;
     left: 0;
-    top: 0;
+    top: var(--header-height);
     width: 100%;
-    height: 100%;
+    height: calc(100% - var(--header-height));
+    box-sizing: border-box;
+    padding: 20px 12px;
+    align-items: safe center;
     overflow: auto;
 }
 
@@ -128,10 +151,6 @@ body {
 
 /* ---- Desktop: 880px ---- */
 @media (max-width: 880px) {
-    .letterImg {
-        margin-right: 19px;
-    }
-
     .letterLines p {
         font-size: 20px;
     }

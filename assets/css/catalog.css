@@ -1,0 +1,203 @@
+body {
+    margin: 0;
+    background: var(--color-bg);
+    font-family: var(--font-primary);
+    color: var(--color-primary);
+}
+
+.collectionPage,
+.productPage {
+    box-sizing: border-box;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding: calc(var(--header-height) + clamp(20px, 3vw, 44px)) var(--page-gutter) 60px;
+}
+
+.collectionPage {
+    --collection-padding: clamp(16px, 3vw, 36px);
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    padding-top: calc(var(--header-height) + var(--collection-padding));
+    padding-bottom: var(--collection-padding);
+}
+
+.collectionGrid {
+    --catalog-gap: clamp(16px, 4vw, 60px);
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--catalog-gap);
+    width: 100%;
+    max-width: 1120px;
+    margin-inline: auto;
+}
+
+.collectionCard {
+    display: block;
+    color: inherit;
+    text-decoration: none;
+    min-width: 0;
+}
+
+.collectionPhoto {
+    aspect-ratio: 4 / 5;
+    max-height: min(440px, 52vh);
+    max-height: min(440px, 52svh);
+    overflow: hidden;
+    background: var(--color-placeholder);
+}
+
+.collectionPhoto img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    transition: transform var(--transition-normal);
+}
+
+/* Keep both Slash colorways aligned, with clearance below the boots even on hover. */
+.collectionCard--blue .collectionPhoto img,
+.collectionCard--black .collectionPhoto img {
+    scale: 0.91;
+    translate: 0 -4%;
+    transform-origin: center bottom;
+}
+
+.collectionCard--blue .collectionPhoto img {
+    scale: 0.871;
+}
+
+/* The front Yoked shot includes more empty space above than below the jeans. */
+.collectionCard--overstock .collectionPhoto img {
+    scale: 0.92;
+    translate: 0 -6.5%;
+    transform-origin: center;
+}
+
+.collectionCard:hover img { transform: scale(1.035); }
+.collectionCard:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 5px; }
+.collectionCard h2 {
+    margin: 8px 0 0;
+    color: var(--color-accent);
+    font-size: clamp(25px, 2.7vw, 38px);
+    font-weight: 600;
+    line-height: 1.1;
+}
+.collectionMode { font-size: clamp(18px, 2vw, 25px); }
+.collectionPrice { display: block; font-size: clamp(17px, 2vw, 23px); }
+
+/* Compact product layout; navigation already provides the shop link. */
+.productPage {
+    position: relative;
+    isolation: isolate;
+    padding-top: calc(var(--header-height) + 16px);
+    padding-bottom: 24px;
+}
+
+/* The original Midnight artwork and a matching, low-contrast Slash wordmark
+   sit behind the transparent product photography without affecting layout. */
+.productWordmark {
+    position: absolute;
+    z-index: -1;
+    pointer-events: none;
+    user-select: none;
+    /* Keep the artwork entirely below the opaque fixed header. */
+    top: calc(var(--header-height) + 12px);
+    left: clamp(12px, 2vw, 32px);
+    width: min(65vw, 850px, calc(100% - 64px));
+    height: auto;
+}
+
+.productWordmark--slash text {
+    font-family: var(--font-primary);
+    font-size: 280px;
+    font-weight: 700;
+    fill: #505050;
+    fill-opacity: 0.18;
+}
+.productPreview #shopContainer { margin: 0 auto; padding: 0; align-items: center; gap: clamp(28px, 6vw, 92px); }
+.productGallery { width: min(100%, 410px); flex: 0 1 410px; }
+.productPreview .imageContainer { width: 100%; height: auto; aspect-ratio: 370 / 550; max-height: min(550px, 64vh); max-height: min(550px, 64svh); touch-action: pan-y; }
+/* Keep the original diagonal cart confirmation inside the responsive gallery. */
+.productPreview .itemAdded {
+    pointer-events: none;
+    container-type: size;
+    z-index: 3;
+}
+.productPreview .diagonal-text {
+    display: block;
+    padding: 0;
+}
+.productPreview .diagonal-text span {
+    /* Distribute letters across the entire gallery, not within a flex/grid column. */
+    position: absolute;
+    left: calc(8% + var(--step) * 7%);
+    top: calc(8% + var(--step) * 7%);
+    transform: translate(-50%, -50%);
+    margin-left: 0;
+    font-size: clamp(18px, 3vw, 40px);
+    font-size: clamp(14px, 6.4cqh, 40px);
+    line-height: 1;
+}
+.productPreview .galleryCount { margin: 8px 0; text-align: center; font-size: 19px; }
+.productPreview #shopForm { flex: 0 1 440px; min-width: 0; max-width: 100%; }
+.productPreview #shopForm h1 { font-size: clamp(35px, 4vw, 55px); line-height: 1.1; }
+.previewSizes { border: 0; margin: 0; padding: 0; min-width: 0; }
+.previewSizes legend { font-size: 25px; color: var(--color-text-secondary); }
+.previewSizes .sizeOptions { flex-wrap: wrap; }
+.productPreview .customRadio { display: block; position: absolute; width: 1px; height: 1px; opacity: 0; }
+.productPreview .customRadio:focus-visible + label { outline: 2px solid var(--color-accent); outline-offset: 3px; }
+.productPreview #addToCart { margin-bottom: 16px; }
+.productPreview #purchaseInfo { font-size: clamp(18px, 2vw, 23px); line-height: 1.35; }
+.productPreview #purchaseInfo p { margin: 0 0 8px; }
+.productPreview #purchaseInfo p:last-child { margin-bottom: 0; }
+.productPreview #addToCart:disabled { opacity: 0.55; cursor: not-allowed; pointer-events: none; max-width: 100%; }
+.productPreview #addToCart.releaseCountdown {
+    opacity: 1;
+    font-family: var(--font-accent);
+    font-variant-numeric: tabular-nums;
+    font-size: 24px;
+    letter-spacing: 0.06em;
+    box-sizing: border-box;
+    line-height: 1;
+    padding: 7px 12px 0;
+}
+
+@media (max-width: 880px) {
+    .productWordmark {
+        top: calc(var(--header-height) + 12px);
+        left: 50%;
+        transform: translateX(-50%);
+        width: min(calc(100% - 32px), 600px);
+    }
+    .productPreview #shopContainer { flex-direction: column; align-items: center; }
+    .productGallery, .productPreview #shopForm { flex-basis: auto; }
+    .productPreview #shopForm { width: min(100%, 440px); }
+}
+
+@media (max-width: 700px) {
+    .collectionPage {
+        min-height: 0;
+        align-content: start;
+        padding-bottom: 24px;
+    }
+    /* Switch directly from three columns to one large, centered column. */
+    .collectionGrid {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 440px;
+        gap: 28px;
+    }
+    .collectionPhoto { max-height: none; }
+    .collectionCard h2 { margin-top: 8px; font-size: clamp(28px, 6vw, 38px); }
+    .collectionMode { font-size: clamp(19px, 4.3vw, 25px); }
+    .collectionPrice { font-size: clamp(18px, 4vw, 23px); }
+}
+
+@media (max-width: 480px) {
+    .productPreview #shopForm { align-items: center; text-align: center; }
+    .previewSizes { width: 100%; }
+    .previewSizes .sizeOptions { gap: clamp(5px, 2vw, 12px); }
+    .productGallery { max-width: 310px; }
+    .productPreview .imageContainer { max-height: min(470px, 48svh); }
+}

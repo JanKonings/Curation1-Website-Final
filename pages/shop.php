@@ -85,6 +85,6 @@
 
         <!-- <img src="Images/logo.png" id="cornerImg"> -->
     </div>
-    <script src="/assets/js/shop.js?v=6"></script>
+    <script src="/assets/js/shop.js?v=7"></script>
 </body>
 </html>

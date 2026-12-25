@@ -2,7 +2,7 @@
     <a href="/pages/homepage.php"><img src="/assets/images/logoBlack.png?v=3" id="headerLogo"></a>
 
     <ul id="nav">
-        <li><a href="/pages/shop.php">shop</a></li>
+        <li><a href="/pages/collection.php">shop</a></li>
         <li><a href="/pages/about.php">about us</a></li>
     </ul>
 

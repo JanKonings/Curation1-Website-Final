@@ -1,7 +1,15 @@
 document.addEventListener("DOMContentLoaded", function () {
     updateCartCount();
 
-    const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+    const cartItems = readCartItems();
+    const catalog = JSON.parse(document.getElementById("cartCatalog").textContent);
+    const checkoutButton = document.getElementById("checkout");
+    const hasNewItems = cartItems.some(item => item.productKey);
+    // Never submit new products through the old Midnight Shopify variant map.
+    checkoutButton.disabled = hasNewItems;
+    const escape = value => String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    })[char]);
     const cartStatus = document.querySelector('.cartStatus');
     const shopItemsContainer = document.querySelector('.shopItems');
     const checkoutBox = document.querySelector('.finalize');
@@ -25,26 +33,29 @@ document.addEventListener("DOMContentLoaded", function () {
     let totalPrice = 0;
     
     cartItems.forEach((item, index) => {
-        const subtotal = 200 * item.quantity;
+        const product = item.productKey && Object.hasOwn(catalog, item.productKey) ? catalog[item.productKey] : {
+            title: 'YOKED MIDNIGHT DENIM', image: '/assets/images/cartPants.png', price: 200
+        };
+        const subtotal = product.price * Number(item.quantity);
         totalItems += item.quantity;
         totalPrice += subtotal;
 
         cartHTML += `
             <div class="cartItem" id="cartItem${index}">
                 <div class="wrapper">
-                    <img src="/assets/images/cartPants.png" id="cartItemImg">
+                    <img src="${escape(product.image)}" class="cartItemImg" alt="${escape(product.title)}">
                     <div class="cartItemInfo">
-                        <h1>YOKED MIDNIGHT DENIM</h1>
+                        <h1>${escape(product.title)}</h1>
                         <h3 class="modeTag">(${item.mode === "preorder" ? "PREORDER" : "PREMADE"})</h3>
-                        <h2>waist: ${item.waist}</h2>
-                        <h2>inseam: ${item.inseam}</h2>
+                        <h2>waist: ${escape(item.waist)}</h2>
+                        <h2>inseam: ${escape(item.inseam)}</h2>
                         <h2>$${subtotal}</h2>
                     </div>
                 </div>
                 <div class="edits">
                     <h1>
                         <button class="qtyBtn" data-index="${index}" data-action="decrease">−</button>
-                        ${item.quantity}
+                        ${escape(item.quantity)}
                         <button class="qtyBtn" data-index="${index}" data-action="increase">+</button>
                     </h1>
                     <h3 id="killID${index}">REMOVE</h3>
@@ -63,7 +74,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const action = this.getAttribute('data-action');
 
             if (action === 'increase') {
-                cartItems[index].quantity += 1;
+                cartItems[index].quantity = Number(cartItems[index].quantity) + 1;
             } else if (action === 'decrease' && cartItems[index].quantity > 1) {
                 cartItems[index].quantity -= 1;
             }
@@ -87,7 +98,8 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // CHECKOUT HANDLER (premade + preorder logic)
     document.getElementById("checkout").addEventListener("click", async function () {
-        const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
+        const cartItems = readCartItems();
+        if (cartItems.some(item => item.productKey)) return;
         const accessToken = "152c935098af7d620d360cc0eebcec78"; // Storefront access token
         const shopifyDomain = "y8hkdv-yg.myshopify.com";
 

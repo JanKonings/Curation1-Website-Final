@@ -1,28 +1,13 @@
-document.getElementById("earlyAccessToggle").addEventListener("click", function () {
-    document.querySelector(".earlyAccess").style.display = "flex";
-});
-
-document.addEventListener("click", function (event) {
-    const earlyAccessForm = document.querySelector(".earlyAccessForm");
-    const earlyAccessToggle = document.getElementById("earlyAccessToggle");
-    const closeButton = document.getElementById("close");
-
-    if (!earlyAccessForm.contains(event.target) && event.target !== earlyAccessToggle || event.target === closeButton) {
-        document.querySelector(".earlyAccess").style.display = "none";
-    }
-});
-
-
 document.addEventListener('DOMContentLoaded', function() {
     const passwordInput = document.getElementById('password');
 
     function isEarlyAccessOpen() {
         const ea = document.querySelector(".earlyAccess");
-        return ea && ea.style.display === "flex";
+        return Boolean(ea && ea.open);
     }
 
-    document.addEventListener('click', function() {
-        if (!isEarlyAccessOpen()) {
+    document.addEventListener('click', function(event) {
+        if (!isEarlyAccessOpen() && !event.target.closest('.earlyAccess, #earlyAccessToggle')) {
             passwordInput.focus();
         }
         const errorElement = document.querySelector('.error');

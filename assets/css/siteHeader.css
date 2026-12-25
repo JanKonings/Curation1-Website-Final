@@ -75,19 +75,6 @@
     gap: clamp(16px, 1.8vw, 34px);
 }
 
-.siteSearch {
-    padding: 0;
-    border: none;
-    background: none;
-    color: inherit;
-}
-
-.siteSearch svg {
-    display: block;
-    width: clamp(24px, 1.7vw, 32px);
-    height: auto;
-}
-
 .siteCart {
     position: relative;
     display: block;
@@ -108,44 +95,55 @@
     display: none;
     align-items: center;
     justify-content: center;
-    min-width: 1.15em;
-    height: 1.15em;
+    box-sizing: border-box;
+    min-width: 1.55em;
+    height: 1.55em;
+    padding-inline: 0.18em;
     border-radius: var(--radius-pill);
     background-color: var(--color-accent);
     color: var(--color-bg-white);
-    font-size: clamp(16px, 1.15vw, 22px);
-    font-weight: bold;
+    font-family: var(--font-system);
+    font-size: clamp(12px, 1.05vw, 17px);
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
     line-height: 1;
+    text-align: center;
 }
 
-/* ---- Tablet: 700px ---- links drop to their own row */
+/* ---- Tablet / mobile: two links fit in a single compact row ---- */
 @media (max-width: 700px) {
     :root {
-        --header-height: 112px;
+        --header-height: 76px;
     }
 
     .siteHeader {
-        flex-wrap: wrap;
-        align-content: center;
-        gap: var(--space-sm) var(--space-md);
+        padding-inline: clamp(14px, 4vw, 28px);
+        gap: clamp(12px, 4vw, 28px);
+    }
+
+    .siteLogo img {
+        width: clamp(50px, 11vw, 68px);
     }
 
     .siteNav {
-        order: 3;
-        width: 100%;
-        justify-content: space-between;
-        gap: var(--space-sm);
+        gap: clamp(14px, 4vw, 28px);
     }
 
     .siteNav a {
-        font-size: 23px;
+        font-size: clamp(20px, 5.5vw, 25px);
+        display: flex;
+        align-items: center;
+        min-height: 44px;
     }
 
-    /* Red icons disappear against the dark denim on phones, so use cream there */
-    .overHero .siteSearch {
-        color: var(--color-bg);
+    .siteCart {
+        min-width: 44px;
+        min-height: 44px;
+        display: grid;
+        place-items: center;
     }
 
+    /* Red icons disappear against the dark denim on phones, so use cream there. */
     .overHero .siteLogo img,
     .overHero .siteCart img {
         filter: brightness(0) invert(1);

@@ -38,7 +38,7 @@ body {
     justify-self: end;
     margin: 0;
     color: var(--color-bg);
-    font-size: clamp(38px, 3.125vw, 60px);
+    font-size: clamp(28px, 3.125vw, 60px);
     font-weight: bold;
     line-height: 1.25;
     text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
@@ -51,9 +51,22 @@ body {
 }
 
 .heroLogo {
-    width: clamp(180px, 13.4vw, 257px);
+    display: block;
+    width: clamp(210px, 20vw, 320px);
     height: auto;
-    filter: drop-shadow(-4px 0 0 rgba(0, 0, 0, 0.45));
+    filter: drop-shadow(-2px 2px 2px rgba(0, 0, 0, 0.30));
+}
+
+.heroLogoText {
+    font-family: var(--font-primary);
+    font-weight: 600;
+    font-size: 40px;
+    text-anchor: middle;
+    fill: var(--color-accent);
+    stroke: var(--color-bg);
+    stroke-width: 0.8px;
+    paint-order: stroke fill;
+    stroke-linejoin: round;
 }
 
 .heroShop {
@@ -73,81 +86,32 @@ body {
     color: var(--color-accent);
 }
 
-/* ---- Early access button (opens the signup popup) ---- */
-#earlyAccessToggle {
-    position: fixed;
-    right: var(--page-gutter);
-    bottom: clamp(24px, 3.5vw, 68px);
-    z-index: 4;
-    padding: 5px 12px;
-    border: none;
-    background-color: var(--color-accent);
-    color: var(--color-bg-white);
-    font-family: var(--font-primary);
-    font-size: clamp(22px, 1.67vw, 32px);
-    font-weight: normal;
-}
-
-#earlyAccessToggle:hover {
-    background-color: var(--color-accent-hover);
-    font-weight: normal;
-}
-
-/* ---- Products ---- */
-.products {
-    min-height: 100vh;
-    min-height: 100svh;
-    box-sizing: border-box;
-    padding: calc(var(--header-height) + var(--space-lg)) var(--page-gutter) 140px;
-}
-
-.saleTag {
-    display: inline-block;
-    margin: 0 0 36px;
-    padding: 5px 12px;
-    background-color: var(--color-accent);
-    color: var(--color-bg-white);
-    font-size: clamp(32px, 2.5vw, 48px);
-    line-height: 1.25;
-}
-
-.productGrid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: var(--space-2xl) clamp(24px, 6vw, 116px);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-}
-
-.productImg {
-    aspect-ratio: 4 / 5;
-    background-color: var(--color-placeholder);
-}
-
-.productLine {
-    width: 80%;
-    height: 14px;
-    margin-top: 14px;
-    background-color: var(--color-placeholder);
-}
-
-.productLine.short {
-    width: 45%;
-    margin-top: var(--space-sm);
-}
-
 /* ---- Tablet: 700px ---- stack the hero text, logo and button */
 @media (max-width: 700px) {
+    .hero {
+        min-height: 560px;
+    }
+
     .heroImg {
         object-position: 77% top;
     }
 
     .heroContent {
-        top: 50%;
+        /* Center the stacked content below the compact mobile navigation. */
+        top: calc(50% + var(--header-height) / 2 - 24px);
         grid-template-columns: 1fr;
         justify-items: center;
         row-gap: var(--space-md);
+    }
+
+    .heroLogo {
+        width: clamp(180px, 56vw, 240px);
+    }
+
+    .heroLogoText {
+        fill: var(--color-bg);
+        stroke: var(--color-primary);
+        stroke-width: 1px;
     }
 
     .heroTitle,
@@ -156,6 +120,7 @@ body {
     }
 
     .heroTitle {
+        font-size: clamp(28px, 8vw, 42px);
         text-align: center;
     }
 
@@ -164,8 +129,5 @@ body {
         background-color: var(--color-accent);
     }
 
-    .productGrid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: var(--space-xl) var(--space-md);
-    }
+
 }

@@ -8,24 +8,26 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3">
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3">
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3">
-    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-    <link rel="stylesheet" type="text/css" href="/assets/css/tokens.css?v=1">
-    <link rel="stylesheet" type="text/css" href="/assets/css/aboutUs.css?v=9">
-    <link rel="stylesheet" type="text/css" href="/assets/css/header.css?v=7">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" type="text/css" href="/assets/css/tokens.css?v=2">
+    <link rel="stylesheet" type="text/css" href="/assets/css/aboutUs.css?v=12">
+    <link rel="stylesheet" type="text/css" href="/assets/css/siteHeader.css?v=3">
     <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=La+Belle+Aurore&display=swap" rel="stylesheet">
-    <script src="/assets/js/cartUtils.js?v=6"></script>
+    <script src="/assets/js/cartUtils.js?v=7"></script>
     <script src="/assets/js/aboutUs.js?v=4"></script>
 </head>
 <body>
-    <?php include __DIR__ . '/../includes/header.php'; ?>
+    <?php include __DIR__ . '/../includes/site-header.php'; ?>
 
-    <div class="letterContainer">
-        <div class="letterBox"></div>
-        <img src="/assets/images/Untitled_Artwork-1.png?v=3" id="letterImg">
-    </div>
+    <main class="aboutPage">
+        <div class="letterContainer">
+            <button type="button" class="letterBox" aria-label="Open the About Us letter"></button>
+            <img src="/assets/images/Untitled_Artwork-1.png?v=3" id="letterImg" width="2048" height="2048" alt="">
+        </div>
+    </main>
     <div class="aboutUsModal">
         <div class="aboutUsModalContent">
                         <div class="paperclip"></div>
