@@ -39,7 +39,7 @@ $product = $catalog[$key];
         <div id="shopContainer">
             <div class="productGallery">
                 <div class="imageContainer" data-images="<?= htmlspecialchars(json_encode($product['images']), ENT_QUOTES, 'UTF-8') ?>">
-                    <img id="shopImg" src="<?= $product['images'][0] ?>" alt="<?= htmlspecialchars($product['label']) ?> denim">
+                    <img id="shopImg" src="<?= $product['images'][0] ?>" alt="<?= htmlspecialchars($product['title'], ENT_QUOTES) ?>">
                     <button type="button" class="navButton prevButton" aria-label="Previous photo"><img src="/assets/images/arrowLeft.svg" alt=""></button>
                     <button type="button" class="navButton nextButton" aria-label="Next photo"><img src="/assets/images/arrowRight.svg" alt=""></button>
                     <div class="itemAdded" aria-hidden="true">

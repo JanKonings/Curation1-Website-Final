@@ -13,8 +13,7 @@ $slashReleased = time() >= $slashDisplayDropTimestamp;
 // listing still uses the previous collection imagery pending confirmation.
 $catalog = [
     'blue' => [
-        'label' => 'Blue',
-        'title' => 'SLASH BLUE DENIM',
+        'title' => 'SLASH DENIM INDIGO',
         'mode' => 'PREORDER',
         'price' => 200,
         'images' => ['/assets/images/slash/blue/front.webp', '/assets/images/slash/blue/back.webp'],
@@ -25,8 +24,7 @@ $catalog = [
         ],
     ],
     'black' => [
-        'label' => 'Black',
-        'title' => 'SLASH BLACK DENIM',
+        'title' => 'SLASH DENIM BLACK',
         'mode' => 'PREORDER',
         'price' => 200,
         'images' => ['/assets/images/slash/black/front.webp', '/assets/images/slash/black/back.webp'],
@@ -37,8 +35,7 @@ $catalog = [
         ],
     ],
     'overstock' => [
-        'label' => 'Overstock',
-        'title' => 'OVERSTOCK',
+        'title' => 'YOKE MIDNIGHT OVERSTOCK',
         'mode' => 'PREMADE',
         'price' => 200,
         'images' => array_map(fn($n) => "/assets/images/midnight{$n}.webp", range(1, 4)),

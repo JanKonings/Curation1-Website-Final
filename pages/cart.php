@@ -4,7 +4,7 @@ require __DIR__ . '/../includes/catalog.php';
 $cartCatalog = [];
 foreach ($catalog as $key => $item) {
     $cartCatalog[$key] = [
-        'title' => $key === 'overstock' ? 'YOKED MIDNIGHT DENIM' : $item['title'],
+        'title' => $item['title'],
         'price' => $item['price'],
         'image' => $item['images'][0],
     ];

@@ -80,7 +80,8 @@ body {
 .collectionCard h2 {
     margin: 8px 0 0;
     color: var(--color-accent);
-    font-size: clamp(25px, 2.7vw, 38px);
+    font-size: clamp(20px, 2.4vw, 34px);
+    text-wrap: balance;
     font-weight: 600;
     line-height: 1.1;
 }

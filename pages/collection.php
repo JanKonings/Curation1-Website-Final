@@ -11,7 +11,7 @@ require __DIR__ . '/../includes/catalog.php';
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/assets/css/tokens.css?v=2">
     <link rel="stylesheet" href="/assets/css/siteHeader.css?v=3">
-    <link rel="stylesheet" href="/assets/css/catalog.css?v=15">
+    <link rel="stylesheet" href="/assets/css/catalog.css?v=16">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=La+Belle+Aurore&display=swap" rel="stylesheet">
@@ -26,7 +26,7 @@ require __DIR__ . '/../includes/catalog.php';
                     <div class="collectionPhoto">
                         <img src="<?= $item['collectionImage'] ?? $item['images'][0] ?>" alt="" decoding="async">
                     </div>
-                    <h2><?= htmlspecialchars($item['label']) ?></h2>
+                    <h2><?= htmlspecialchars($item['title']) ?></h2>
                     <span class="collectionMode"><?= $item['mode'] === 'PREORDER' ? 'slash · preorder' : 'yoked · premade' ?></span>
                     <span class="collectionPrice">$<?= number_format($item['price']) ?> USD</span>
                 </a>
