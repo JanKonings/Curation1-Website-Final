@@ -1,3 +1,8 @@
+/* Stop the rubber-band bounce, which drags pinned elements along with the page */
+html {
+    overscroll-behavior-y: none;
+}
+
 body {
     font-family: var(--font-primary);
     margin: 0;
@@ -31,7 +36,7 @@ body {
     display: grid;
     grid-template-columns: 1fr auto 1fr;
     align-items: center;
-    column-gap: clamp(16px, 2vw, 39px);
+    column-gap: clamp(24px, 3.5vw, 64px);
 }
 
 .heroTitle {
@@ -41,7 +46,6 @@ body {
     font-size: clamp(28px, 3.125vw, 60px);
     font-weight: bold;
     line-height: 1.25;
-    text-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
 }
 
 .heroName {
@@ -52,28 +56,14 @@ body {
 
 .heroLogo {
     display: block;
-    width: clamp(210px, 20vw, 320px);
+    width: clamp(178px, 17vw, 272px);
     height: auto;
-    filter: drop-shadow(-2px 2px 2px rgba(0, 0, 0, 0.30));
-}
-
-.heroLogoText {
-    font-family: var(--font-primary);
-    font-weight: 600;
-    font-size: 40px;
-    text-anchor: middle;
-    fill: var(--color-accent);
-    stroke: var(--color-bg);
-    stroke-width: 0.8px;
-    paint-order: stroke fill;
-    stroke-linejoin: round;
 }
 
 .heroShop {
     justify-self: start;
     padding: 3px 12px;
     border: 1px solid var(--color-bg);
-    box-shadow: 0 4px 4px rgba(0, 0, 0, 0.25);
     color: var(--color-bg);
     font-size: clamp(28px, 2.1vw, 40px);
     font-weight: bold;
@@ -84,6 +74,30 @@ body {
 .heroShop:hover {
     background-color: var(--color-bg);
     color: var(--color-accent);
+}
+
+/* ---- E-list button: pinned to the corner, same gap on the right and bottom ---- */
+.hasEList--hero .eListPlacement {
+    --corner-gap: clamp(20px, 2.2vw, 40px);
+    position: fixed;
+    right: var(--corner-gap);
+    bottom: var(--corner-gap);
+    left: auto;
+    transform: none;
+}
+
+.hasEList--hero .eListPlacement #earlyAccessToggle {
+    text-transform: lowercase;
+}
+
+/* No hover effect */
+.hasEList--hero .eListPlacement #earlyAccessToggle:hover {
+    font-weight: 400;
+}
+
+/* TEMPORARY: blank space below the photo for testing scroll */
+.scrollTest {
+    height: 100vh;
 }
 
 /* ---- Tablet: 700px ---- stack the hero text, logo and button */
@@ -101,17 +115,11 @@ body {
         top: calc(50% + var(--header-height) / 2 - 24px);
         grid-template-columns: 1fr;
         justify-items: center;
-        row-gap: var(--space-md);
+        row-gap: var(--space-lg);
     }
 
     .heroLogo {
-        width: clamp(180px, 56vw, 240px);
-    }
-
-    .heroLogoText {
-        fill: var(--color-bg);
-        stroke: var(--color-primary);
-        stroke-width: 1px;
+        width: clamp(153px, 47.6vw, 204px);
     }
 
     .heroTitle,
