@@ -18,7 +18,7 @@ $headerOverHero = true;
     <link rel="stylesheet" type="text/css" href="/assets/css/earlyAccess.css?v=16">
     <link rel="stylesheet" type="text/css" href="/assets/css/siteHeader.css?v=9">
     <link rel="stylesheet" type="text/css" href="/assets/css/homepageCSS.css?v=31">
-    <link rel="stylesheet" href="/assets/css/studio.css?v=6">
+    <link rel="stylesheet" href="/assets/css/studio.css?v=7">
     <link rel="preload" as="image" href="/assets/images/heroSlashStudioAutumnPoseBronze.png?v=1" media="(min-width: 701px), (orientation: landscape)">
     <link rel="preload" as="image" href="/assets/images/heroSlashStudioMobile.png?v=1" media="(max-width: 700px) and (orientation: portrait)">
     <link rel="preconnect" href="https://fonts.googleapis.com">

@@ -12,7 +12,7 @@ require __DIR__ . '/../includes/catalog.php';
     <link rel="stylesheet" href="/assets/css/tokens.css?v=3">
     <link rel="stylesheet" href="/assets/css/siteHeader.css?v=9">
     <link rel="stylesheet" href="/assets/css/catalog.css?v=31">
-    <link rel="stylesheet" href="/assets/css/studio.css?v=6">
+    <link rel="stylesheet" href="/assets/css/studio.css?v=7">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=La+Belle+Aurore&display=swap" rel="stylesheet">

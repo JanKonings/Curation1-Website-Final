@@ -1,6 +1,6 @@
 /* Shared beige backdrop with the original soft navigation shade. */
 body.studioPage {
-    --studio-base: #E0D5CB;
+    --studio-base: #E8E0D8;
     --studio-shade-height: 180px;
     position: relative;
     isolation: isolate;
