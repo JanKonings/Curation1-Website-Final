@@ -14,11 +14,12 @@ $headerOverHero = true;
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=3">
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=3">
-    <link rel="stylesheet" type="text/css" href="/assets/css/tokens.css?v=2">
-    <link rel="stylesheet" type="text/css" href="/assets/css/earlyAccess.css?v=14">
-    <link rel="stylesheet" type="text/css" href="/assets/css/siteHeader.css?v=5">
-    <link rel="stylesheet" type="text/css" href="/assets/css/homepageCSS.css?v=17">
-    <link rel="preload" as="image" href="/assets/images/heroYoked.webp">
+    <link rel="stylesheet" type="text/css" href="/assets/css/tokens.css?v=3">
+    <link rel="stylesheet" type="text/css" href="/assets/css/earlyAccess.css?v=16">
+    <link rel="stylesheet" type="text/css" href="/assets/css/siteHeader.css?v=6">
+    <link rel="stylesheet" type="text/css" href="/assets/css/homepageCSS.css?v=26">
+    <link rel="preload" as="image" href="/assets/images/heroSlashStudioAutumnPoseBronze.png?v=1" media="(min-width: 701px), (orientation: landscape)">
+    <link rel="preload" as="image" href="/assets/images/heroSlashStudioMobile.png?v=1" media="(max-width: 700px) and (orientation: portrait)">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=La+Belle+Aurore&display=swap" rel="stylesheet">
@@ -35,10 +36,13 @@ $headerOverHero = true;
 
     <main>
         <section class="hero" id="hero">
-            <img class="heroImg" src="/assets/images/heroYoked.webp" width="1924" height="1081" alt="Back and front view of two people wearing the yoked denim">
+            <picture class="heroPicture">
+                <source media="(max-width: 700px) and (orientation: portrait)" srcset="/assets/images/heroSlashStudioMobile.png?v=1" width="874" height="941">
+                <img class="heroImg" src="/assets/images/heroSlashStudioAutumnPoseBronze.png?v=1" width="1671" height="941" alt="Slash denim on a cream studio backdrop">
+            </picture>
 
             <div class="heroContent">
-                <h1 class="heroTitle"><span class="heroName">slash</span> OUT NOW</h1>
+                <h1 class="heroTitle"><span class="heroName">slash</span> <span id="dropStatus" data-drop-at="<?= $slashDisplayDropTimestamp * 1000 ?>" aria-live="polite"><?= $slashReleased ? 'OUT NOW' : 'COMING SOON' ?></span></h1>
                 <img class="heroLogo" src="/assets/images/logoRed.webp" width="800" height="580" alt="curation1">
                 <a class="heroShop" href="/pages/collection.php">shop here</a>
             </div>

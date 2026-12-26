@@ -11,7 +11,8 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" type="text/css" href="/assets/css/tokens.css?v=2">
     <link rel="stylesheet" type="text/css" href="/assets/css/aboutUs.css?v=12">
-    <link rel="stylesheet" type="text/css" href="/assets/css/siteHeader.css?v=3">
+    <link rel="stylesheet" type="text/css" href="/assets/css/siteHeader.css?v=6">
+    <link rel="stylesheet" href="/assets/css/studio.css?v=1">
     <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -19,7 +20,7 @@
     <script src="/assets/js/cartUtils.js?v=7"></script>
     <script src="/assets/js/aboutUs.js?v=4"></script>
 </head>
-<body>
+<body class="studioPage">
     <?php include __DIR__ . '/../includes/site-header.php'; ?>
 
     <main class="aboutPage">

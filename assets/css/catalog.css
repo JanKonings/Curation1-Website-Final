@@ -45,7 +45,7 @@ body {
     max-height: min(440px, 52vh);
     max-height: min(440px, 52svh);
     overflow: hidden;
-    background: var(--color-placeholder);
+    background: var(--color-panel-cream, #f5f0e9);
 }
 
 .collectionPhoto img {

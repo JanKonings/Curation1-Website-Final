@@ -15,17 +15,18 @@ $product = $catalog[$key];
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($product['title']) ?> | Curation1</title>
     <link rel="icon" href="/favicon.ico">
-    <link rel="stylesheet" href="/assets/css/tokens.css?v=2">
-    <link rel="stylesheet" href="/assets/css/siteHeader.css?v=3">
+    <link rel="stylesheet" href="/assets/css/tokens.css?v=3">
+    <link rel="stylesheet" href="/assets/css/siteHeader.css?v=6">
     <link rel="stylesheet" href="/assets/css/shop.css?v=7">
-    <link rel="stylesheet" href="/assets/css/catalog.css?v=14">
+    <link rel="stylesheet" href="/assets/css/catalog.css?v=20">
+    <link rel="stylesheet" href="/assets/css/studio.css?v=1">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=La+Belle+Aurore&display=swap" rel="stylesheet">
     <script src="/assets/js/cartUtils.js?v=7" defer></script>
     <script src="/assets/js/productPreview.js?v=5" defer></script>
 </head>
-<body class="productPreview">
+<body class="productPreview studioPage">
     <?php include __DIR__ . '/../includes/site-header.php'; ?>
     <audio id="straw" preload="auto" src="/assets/audio/straw.mp3"></audio>
     <main class="productPage">

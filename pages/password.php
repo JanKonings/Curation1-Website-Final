@@ -43,9 +43,9 @@
 <head>
     <title>Shop Page</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" type="text/css" href="/assets/css/tokens.css?v=2">
+    <link rel="stylesheet" type="text/css" href="/assets/css/tokens.css?v=3">
     <link rel="stylesheet" type="text/css" href="/assets/css/password.css?v=3">
-    <link rel="stylesheet" type="text/css" href="/assets/css/earlyAccess.css?v=14">
+    <link rel="stylesheet" type="text/css" href="/assets/css/earlyAccess.css?v=16">
     <script src="/assets/js/earlyAccessSubmit.js?v=5" defer></script>
     <script src="/assets/js/password.js?v=5" defer></script>
 

@@ -41,6 +41,7 @@
 
 /* Native modal behavior, styled to match the original signup design. */
 .earlyAccess {
+    --color-bg: var(--color-bg-white);
     position: fixed;
     inset: 0;
     margin: auto;
@@ -148,12 +149,21 @@ body.eListOpen { overflow: hidden; }
     color: var(--color-primary);
     font: 400 16px var(--font-accent);
 }
-.earlyAccess input:focus-visible,
-.earlyAccess select:focus-visible,
-.earlyAccess button:focus-visible,
-.earlyAccess a:focus-visible {
-    outline: 2px solid var(--color-primary);
+/* No box outline on click or when typing; the fields retain a subtle
+   accent underline and keyboard users can still identify focused controls. */
+.earlyAccess :is(input, select, button, a):focus {
+    outline: none;
+}
+.earlyAccess :is(input[type="email"], input[type="tel"], select):focus {
+    border-bottom-color: var(--color-accent);
+}
+.earlyAccess :is(button, input[type="checkbox"]):focus-visible {
+    outline: 2px solid var(--color-accent);
     outline-offset: 3px;
+}
+.earlyAccess a:focus-visible {
+    color: var(--color-accent);
+    text-decoration-thickness: 2px;
 }
 .earlyAccess #phoneWrapper {
     display: grid;

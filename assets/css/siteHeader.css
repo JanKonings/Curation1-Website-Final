@@ -2,7 +2,7 @@
 :root {
     --page-gutter: clamp(20px, 6vw, 118px);
     --header-height: clamp(88px, 7.4vw, 142px);
-    --menu-icon-height: 32px;   /* logo and cart share this height */
+    --menu-icon-height: 36px;   /* logo and cart share this height */
 }
 
 .siteHeader {
@@ -62,8 +62,8 @@
     color: inherit;
     text-decoration: none;
     white-space: nowrap;
-    /* rem so it follows the visitor's browser text size; Caveat at 20px reads like a regular font at about 14px */
-    font-size: 1.25rem;
+    /* rem so it follows the visitor's browser text size; Caveat at 22px reads like a regular font at about 14px */
+    font-size: 1.375rem;
     line-height: 1.2;
     display: flex;
     align-items: center;

@@ -1,0 +1,46 @@
+/* Shared, empty studio backdrop for the pages reached from the homepage.
+   Keep the paper texture and the shallow top shade continuous behind the
+   fixed header, including while scrolling on a phone. */
+body.studioPage {
+    --studio-base: #e6dfd6;
+    --studio-shade-height: 180px;
+    --studio-picture-width: max(100vw, calc(100vh * 1.7768));
+    --studio-picture-height: max(100vh, calc(100vw / 1.7768));
+    position: relative;
+    isolation: isolate;
+    min-height: 100vh;
+    min-height: 100svh;
+    background-color: var(--studio-base);
+}
+
+@supports (height: 100lvh) {
+    body.studioPage {
+        --studio-picture-width: max(100vw, calc(100lvh * 1.7768));
+        --studio-picture-height: max(100lvh, calc(100vw / 1.7768));
+    }
+}
+
+body.studioPage::before,
+body.studioPage .siteHeader {
+    background-color: var(--studio-base);
+    background-image: linear-gradient(to bottom, rgba(39, 33, 28, 0.16), transparent),
+                      url('/assets/images/studioBackdrop.webp?v=1');
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: 100% var(--studio-shade-height),
+                     var(--studio-picture-width) var(--studio-picture-height);
+}
+
+body.studioPage::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@media (max-width: 700px) {
+    body.studioPage {
+        --studio-shade-height: 128px;
+    }
+}
