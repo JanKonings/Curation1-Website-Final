@@ -13,10 +13,8 @@ body {
 /* ---- Hero ---- */
 .hero {
     position: relative;
-    /* A little short of the full screen, so the next section peeks in and hints at scrolling */
-    --scroll-peek: 16px;
-    height: calc(100vh - var(--scroll-peek));
-    height: calc(100svh - var(--scroll-peek));
+    height: 100vh;
+    height: 100svh;
     min-height: 480px;
     overflow: hidden;
 }
@@ -34,6 +32,22 @@ body {
     object-fit: cover;
     /* On wide screens, preserve the hems and the studio floor rather than cropping the bottom. */
     object-position: center bottom;
+}
+
+/* Restore the original soft shadow over the top of the hero photograph. */
+.hasEList--hero .siteHeader::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 -40% 0;
+    z-index: -1;
+    background: linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0));
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-normal);
+}
+
+.hasEList--hero .siteHeader.overHero::before {
+    opacity: 1;
 }
 
 .heroContent {
@@ -110,11 +124,6 @@ body {
     font-weight: 400;
 }
 
-/* TEMPORARY: blank space below the photo for testing scroll */
-.scrollTest {
-    height: 100vh;
-}
-
 /* ---- Tablet: 700px ---- stack the hero text, logo and button */
 @media (max-width: 700px) {
     .hero {
@@ -163,12 +172,6 @@ body {
 
 /* Portrait phones use a centered crop containing only the angled indigo pair. */
 @media (max-width: 700px) and (orientation: portrait) {
-    /* Both menu links sit on the light wall here, so use the normal red */
-    .hasEList--hero .overHero .siteNav a {
-        color: var(--color-accent);
-        text-shadow: none;
-    }
-
     .heroImg {
         object-position: center bottom;
     }

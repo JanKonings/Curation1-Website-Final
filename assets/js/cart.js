@@ -37,8 +37,9 @@ document.addEventListener("DOMContentLoaded", function () {
         totalItems += Number(item.quantity);
         totalPrice += subtotal;
 
+        const titleStyle = item.productKey === 'blue' || item.productKey === 'black' ? ' cartItem--slash' : '';
         cartHTML += `
-            <div class="cartItem" id="cartItem${index}">
+            <div class="cartItem${titleStyle}" id="cartItem${index}">
                 <div class="wrapper">
                     <img src="${escape(product.image)}" class="cartItemImg" alt="${escape(product.title)}">
                     <div class="cartItemInfo">
@@ -46,7 +47,7 @@ document.addEventListener("DOMContentLoaded", function () {
                         <h3 class="modeTag">(${item.mode === "preorder" ? "PREORDER" : "PREMADE"})</h3>
                         <h2>waist: ${escape(item.waist)}</h2>
                         <h2>inseam: ${escape(item.inseam)}</h2>
-                        <h2>$${subtotal}</h2>
+                        <h2>$${subtotal.toFixed(2)}</h2>
                     </div>
                 </div>
                 <div class="edits">
@@ -62,7 +63,7 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
     shopItemsContainer.innerHTML = cartHTML;
-    subtotalDiv.innerHTML = `<h2>Subtotal: $${totalPrice}</h2>`;
+    subtotalDiv.innerHTML = `<h2>Subtotal: $${totalPrice.toFixed(2)}</h2>`;
 
     // quantity buttons
     document.querySelectorAll('.qtyBtn').forEach(btn => {

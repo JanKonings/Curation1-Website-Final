@@ -33,6 +33,10 @@ body {
     margin-bottom: var(--space-sm);
 }
 
+.cartItem--slash .cartItemInfo h1 {
+    color: var(--color-accent);
+}
+
 .cartItemInfo h3 {
     font-size: 20px;
     color: var(--color-primary);
@@ -71,7 +75,7 @@ body {
     margin: 0;
     font-size: 15px;
     padding: 5px 10px;
-    background-color: var(--color-primary);
+    background-color: var(--color-accent);
     color: var(--color-bg-white);
     text-align: center;
     border-radius: var(--radius-sm);
@@ -79,7 +83,7 @@ body {
 }
 
 .edits h3:hover {
-    background-color: var(--color-btn-hover);
+    background-color: var(--color-accent-hover);
 }
 
 #cornerImg {
@@ -97,7 +101,7 @@ body {
     display: none;
     flex-direction: row;
     margin: 0 auto;
-    border: 2px solid var(--color-primary);
+    border: 2px solid var(--color-accent);
     border-radius: var(--radius-lg);
     margin-top: 50px;
     overflow: hidden;
@@ -111,7 +115,7 @@ body {
 
 .subtotal h2 {
     font-size: 30px;
-    color: var(--color-primary);
+    color: var(--color-accent);
     text-align: center;
     margin: 5px;
 }
@@ -177,8 +181,8 @@ body {
 
 #checkout {
     width: 150px;
-    border: var(--color-primary) 1px solid;
-    background-color: var(--color-primary);
+    border: var(--color-accent) 1px solid;
+    background-color: var(--color-accent);
     color: var(--color-bg-white);
     font-size: 30px;
     font-family: var(--font-primary);
@@ -192,8 +196,8 @@ body {
 }
 
 #checkout:hover:not(:disabled) {
-    background-color: var(--color-btn-hover);
-    border: var(--color-btn-hover) 1px solid;
+    background-color: var(--color-accent-hover);
+    border: var(--color-accent-hover) 1px solid;
 }
 
 .wrapper {

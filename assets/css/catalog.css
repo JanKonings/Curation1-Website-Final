@@ -5,9 +5,15 @@ body {
     color: var(--color-primary);
 }
 
-/* ---- Shop page: cutouts on the cream background, jeans centered in each card, text on the left ---- */
+/* ---- Shop page: cutouts on the shared beige backdrop, text below ---- */
 .collectionPage {
-    padding: calc(var(--header-height) + clamp(24px, 3.5vw, 64px)) var(--page-gutter) var(--space-4xl);
+    --collection-padding: clamp(16px, 3vw, 36px);
+    box-sizing: border-box;
+    min-height: 100vh;
+    min-height: 100svh;
+    display: grid;
+    align-content: center;
+    padding: calc(var(--header-height) + var(--collection-padding)) var(--page-gutter) var(--collection-padding);
 }
 
 /* Page title for screen readers and search engines only */
@@ -22,9 +28,11 @@ body {
 
 .collectionGrid {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));   /* room for a fourth product */
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: var(--space-2xl) clamp(24px, 4vw, 80px);
-    margin: 0;
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
     padding: 0;
     list-style: none;
 }
@@ -36,16 +44,24 @@ body {
     text-decoration: none;
 }
 
-/* Photos are trimmed to the jeans, so every pair is the same height and sits on the same line */
+.collectionPhotoPanel {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 4 / 5;
+    max-height: min(440px, 56vh);
+    max-height: min(440px, 56svh);
+    background: transparent;
+    overflow: hidden;
+}
+
+/* The cropped photos keep their proportions and have breathing room on every side. */
 .collectionPhoto {
     display: block;
-    width: 76%;   /* size of the jeans within their column */
-    margin-inline: auto;
-    aspect-ratio: 696 / 960;   /* the widest pair, so none of them get shrunk to fit */
-    max-height: 56vh;
-    max-height: 56svh;
+    width: 88%;
+    height: 90%;
+    min-height: 0;
     object-fit: contain;
-    object-position: center bottom;
+    object-position: center;
 }
 
 .collectionCard h2 {
@@ -76,6 +92,16 @@ body {
 }
 
 /* ---- Product page ---- */
+.productPreview {
+    --product-accent: var(--color-accent);
+    --product-accent-hover: var(--color-accent-hover);
+}
+.productPreview--midnight {
+    --product-accent: var(--color-primary);
+    --product-accent-hover: #292929;
+}
+.productPreview--midnight .productCornerLogo img { filter: brightness(0); }
+
 .productPage {
     box-sizing: border-box;
     max-width: 1440px;
@@ -91,26 +117,27 @@ body {
     padding-bottom: 24px;
 }
 
-/* The original Midnight artwork and a matching, low-contrast Slash wordmark
-   sit behind the transparent product photography without affecting layout. */
-.productWordmark {
-    position: absolute;
-    z-index: -1;
+/* Landscape-only cropped brand mark, outside the content flow. */
+.productCornerLogo {
+    display: none;
+    position: fixed;
+    right: 0;
+    bottom: 0;
+    width: clamp(124px, 14vw, 290px);
+    height: clamp(80px, 9vw, 184px);
+    overflow: hidden;
     pointer-events: none;
     user-select: none;
-    /* Keep the artwork entirely below the opaque fixed header. */
-    top: calc(var(--header-height) + 12px);
-    left: clamp(12px, 2vw, 32px);
-    width: min(65vw, 850px, calc(100% - 64px));
+}
+.productCornerLogo img {
+    display: block;
+    width: 142%;
+    max-width: none;
     height: auto;
 }
-
-.productWordmark--slash text {
-    font-family: var(--font-primary);
-    font-size: 280px;
-    font-weight: 700;
-    fill: #505050;
-    fill-opacity: 0.18;
+/* The corner mark is visible only while the image and details sit side by side. */
+@media (width > 880px) and (orientation: landscape) {
+    .productCornerLogo { display: block; }
 }
 .productPreview #shopContainer { margin: 0 auto; padding: 0; align-items: center; gap: clamp(28px, 6vw, 92px); }
 .productGallery { width: min(100%, 410px); flex: 0 1 410px; }
@@ -138,14 +165,46 @@ body {
 }
 .productPreview .galleryCount { margin: 8px 0; text-align: center; font-size: 19px; }
 .productPreview #shopForm { flex: 0 1 440px; min-width: 0; max-width: 100%; }
-.productPreview #shopForm h1 { font-size: clamp(35px, 4vw, 55px); line-height: 1.1; }
+.productPreview #shopForm h1 {
+    color: var(--product-accent);
+    font-size: clamp(28px, 2.5vw, 45px);
+    font-weight: 600;
+    line-height: 1.15;
+}
+.productPreview #shopForm h4 { font-size: clamp(18px, 1.35vw, 24px); color: var(--color-text-secondary); }
+.productPreview #shopForm h2 { font-size: clamp(23px, 1.7vw, 31px); font-weight: 400; }
 .previewSizes { border: 0; margin: 0; padding: 0; min-width: 0; }
-.previewSizes legend { font-size: 25px; color: var(--color-text-secondary); }
+.previewSizes legend { font-size: clamp(21px, 1.55vw, 28px); color: var(--color-text-secondary); }
 .previewSizes .sizeOptions { flex-wrap: wrap; }
 .productPreview .customRadio { display: block; position: absolute; width: 1px; height: 1px; opacity: 0; }
-.productPreview .customRadio:focus-visible + label { outline: 2px solid var(--color-accent); outline-offset: 3px; }
-.productPreview #addToCart { margin-bottom: 16px; }
-.productPreview #purchaseInfo { font-size: clamp(18px, 2vw, 23px); line-height: 1.35; }
+.productPreview .customRadio:focus-visible + label { outline: 2px solid var(--product-accent); outline-offset: 3px; }
+.productPreview .customRadio + label {
+    box-sizing: border-box;
+    width: clamp(40px, 2.55vw, 52px);
+    height: clamp(40px, 2.55vw, 52px);
+    font-size: clamp(20px, 1.4vw, 26px);
+    border-color: var(--product-accent);
+    color: var(--product-accent);
+    background: transparent;
+    cursor: pointer;
+}
+.productPreview .customRadio:checked + label,
+.productPreview .customRadio:hover + label {
+    background: var(--product-accent);
+    color: var(--color-bg-white);
+}
+.productPreview #addToCart {
+    margin-bottom: 20px;
+    width: clamp(220px, 18vw, 290px);
+    max-width: 100%;
+    height: clamp(44px, 3vw, 58px);
+    background-color: var(--product-accent);
+    color: var(--color-bg-white);
+    font-size: clamp(22px, 1.7vw, 30px);
+    font-weight: 600;
+}
+.productPreview #addToCart:not(:disabled):hover { background-color: var(--product-accent-hover); }
+.productPreview #purchaseInfo { font-size: clamp(18px, 1.35vw, 23px); color: var(--color-text-secondary); line-height: 1.45; }
 .productPreview #purchaseInfo p { margin: 0 0 8px; }
 .productPreview #purchaseInfo p:last-child { margin-bottom: 0; }
 .productPreview #addToCart:disabled { opacity: 0.55; cursor: not-allowed; pointer-events: none; max-width: 100%; }
@@ -160,38 +219,39 @@ body {
     padding: 7px 12px 0;
 }
 
-@media (max-width: 880px) {
-    .productWordmark {
-        top: calc(var(--header-height) + 12px);
-        left: 50%;
-        transform: translateX(-50%);
-        width: min(calc(100% - 32px), 600px);
-    }
+/* Keep this breakpoint in sync with the compact navigation in siteHeader.css. */
+@media (max-width: 880px), (orientation: portrait) {
     .productPreview #shopContainer { flex-direction: column; align-items: center; }
     .productGallery, .productPreview #shopForm { flex-basis: auto; }
-    .productPreview #shopForm { width: min(100%, 440px); }
-}
-
-/* Tablets and narrow windows: still four per row, with the jeans using more of their column */
-@media (max-width: 880px) {
-    .collectionPhoto { width: 92%; }
-}
-
-/* Phones: two per row */
-@media (max-width: 700px) {
-    .collectionPage { padding-inline: clamp(14px, 4vw, 28px); }
-    .collectionGrid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--space-2xl) var(--space-lg);
+    .productPreview #shopForm {
+        width: min(100%, 440px);
+        align-items: center;
+        text-align: center;
     }
-    .collectionPhoto { width: 86%; max-height: none; }
+    .productPreview .previewSizes { width: 100%; }
+    .productPreview .previewSizes legend { margin-inline: auto; }
+    .productPreview .previewSizes .sizeOptions { justify-content: center; }
+}
+
+/* Phones: switch all three products to one centered column. */
+@media (max-width: 700px) {
+    .collectionPage {
+        min-height: 0;
+        align-content: start;
+        padding-inline: clamp(14px, 4vw, 28px);
+        padding-bottom: 24px;
+    }
+    .collectionGrid {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 440px;
+        gap: 28px;
+    }
+    .collectionPhotoPanel { max-height: none; }
     .collectionCard h2 { font-size: 21px; margin-top: 12px; }
     .collectionCard p { font-size: 19px; }
 }
 
 @media (max-width: 480px) {
-    .productPreview #shopForm { align-items: center; text-align: center; }
-    .previewSizes { width: 100%; }
     .previewSizes .sizeOptions { gap: clamp(5px, 2vw, 12px); }
     .productGallery { max-width: 310px; }
     .productPreview .imageContainer { max-height: min(470px, 48svh); }

@@ -30,24 +30,28 @@ if (releaseButton) {
     const dropAt = Number(releaseButton.dataset.dropAt);
     let timer;
     function updateReleaseCountdown() {
-        const remaining = Math.max(0, Math.ceil((dropAt - Date.now()) / 1000));
-        if (remaining === 0) {
+        clearTimeout(timer);
+        if (!releaseButton.classList.contains('releaseCountdown')) return;
+        const remainingMs = dropAt - Date.now();
+        if (remainingMs <= 0) {
             releaseButton.textContent = 'ADD TO CART';
             releaseButton.classList.remove('releaseCountdown');
             releaseButton.removeAttribute('aria-label');
             releaseButton.disabled = false;
-            clearInterval(timer);
             releaseButton.dispatchEvent(new Event('release-open'));
             return;
         }
+        const remaining = Math.ceil(remainingMs / 1000);
         const days = Math.floor(remaining / 86400);
         const hours = Math.floor(remaining % 86400 / 3600);
         const minutes = Math.floor(remaining % 3600 / 60);
         const seconds = remaining % 60;
         releaseButton.textContent = [days, hours, minutes, seconds]
             .map(value => String(value).padStart(2, '0')).join(':');
+        // Align the final tick with the release deadline, rather than waiting
+        // for a repeating interval that might be up to one second late.
+        timer = setTimeout(updateReleaseCountdown, remainingMs % 1000 || 1000);
     }
-    timer = setInterval(updateReleaseCountdown, 1000);
     updateReleaseCountdown();
     document.addEventListener('visibilitychange', () => {
         if (releaseButton.classList.contains('releaseCountdown')) updateReleaseCountdown();
@@ -181,7 +185,10 @@ if (productForm && addButton) {
             clearTimeout(addedFeedbackTimer);
             updateStockButton();
         });
-        addButton.addEventListener('release-open', updateStockButton);
+        addButton.addEventListener('release-open', () => {
+            updateStockButton();
+            refreshStock();
+        });
         document.addEventListener('visibilitychange', () => {
             if (!document.hidden) refreshStock();
         });

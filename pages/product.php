@@ -20,28 +20,24 @@ $waistSizes = $key === 'overstock'
     <title><?= htmlspecialchars($product['title']) ?> | Curation1</title>
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/assets/css/tokens.css?v=3">
-    <link rel="stylesheet" href="/assets/css/siteHeader.css?v=8">
+    <link rel="stylesheet" href="/assets/css/siteHeader.css?v=9">
     <link rel="stylesheet" href="/assets/css/shop.css?v=7">
-    <link rel="stylesheet" href="/assets/css/catalog.css?v=24">
-    <link rel="stylesheet" href="/assets/css/studio.css?v=3">
+    <link rel="stylesheet" href="/assets/css/catalog.css?v=31">
+    <link rel="stylesheet" href="/assets/css/studio.css?v=6">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=La+Belle+Aurore&display=swap" rel="stylesheet">
     <script src="/assets/js/cartUtils.js?v=7" defer></script>
     <script src="/assets/js/shopifyStorefront.js?v=1" defer></script>
-    <script src="/assets/js/productPreview.js?v=6" defer></script>
+    <script src="/assets/js/productPreview.js?v=7" defer></script>
 </head>
-<body class="productPreview studioPage">
+<body class="productPreview studioPage<?= $key === 'overstock' ? ' productPreview--midnight' : '' ?>">
     <?php include __DIR__ . '/../includes/site-header.php'; ?>
     <audio id="straw" preload="auto" src="/assets/audio/straw.mp3"></audio>
+    <div class="productCornerLogo" aria-hidden="true">
+        <img src="/assets/images/logoRed.webp" width="800" height="580" alt="">
+    </div>
     <main class="productPage">
-        <?php if ($key === 'overstock'): ?>
-            <img class="productWordmark" src="/assets/images/MIDNIGHT.svg" width="1097" height="615" alt="" aria-hidden="true">
-        <?php else: ?>
-            <svg class="productWordmark productWordmark--slash" viewBox="-40 -55 1177 725" aria-hidden="true" focusable="false">
-                <text x="548.5" y="307.5" dominant-baseline="middle" text-anchor="middle" transform="rotate(-25 548.5 307.5)" textLength="850" lengthAdjust="spacingAndGlyphs">SLASH</text>
-            </svg>
-        <?php endif; ?>
         <div id="shopContainer">
             <div class="productGallery">
                 <div class="imageContainer" data-images="<?= htmlspecialchars(json_encode($product['images']), ENT_QUOTES, 'UTF-8') ?>">
@@ -61,7 +57,7 @@ $waistSizes = $key === 'overstock'
             <form id="shopForm" data-product-key="<?= htmlspecialchars($key, ENT_QUOTES) ?>" data-mode="<?= strtolower($product['mode']) ?>" <?php if ($key === 'overstock'): ?>data-stock-variants="<?= htmlspecialchars(json_encode(OVERSTOCK_VARIANTS), ENT_QUOTES, 'UTF-8') ?>"<?php endif; ?> onsubmit="return false">
                 <h1><?= htmlspecialchars($product['title']) ?></h1>
                 <h4>(<?= htmlspecialchars($product['mode']) ?>)</h4>
-                <h2 id="price">$<?= number_format($product['price']) ?> USD</h2>
+                <h2 id="price">$<?= number_format($product['price'], 2) ?> USD</h2>
                 <fieldset class="previewSizes">
                     <legend>waist</legend>
                     <div class="sizeOptions">

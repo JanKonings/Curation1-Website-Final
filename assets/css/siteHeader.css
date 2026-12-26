@@ -117,8 +117,8 @@
     text-align: center;
 }
 
-/* ---- Tablet / mobile: two links fit in a single compact row ---- */
-@media (max-width: 700px) {
+/* Compact navigation switches with the individual product layout. */
+@media (max-width: 880px), (orientation: portrait) {
     :root {
         --header-height: 76px;
     }
@@ -131,7 +131,9 @@
     .siteNav {
         gap: clamp(14px, 4vw, 28px);
     }
+}
 
+@media (max-width: 700px) {
     /* Red icons disappear against the dark denim on phones, so use cream there. */
     .overHero .siteLogo img,
     .overHero .siteCart img {

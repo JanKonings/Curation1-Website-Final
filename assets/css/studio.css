@@ -1,13 +1,33 @@
-/* One flat background for every page, matched to the wall in the homepage photo.
-   Change the colour here and the whole site follows. */
+/* Shared beige backdrop with the original soft navigation shade. */
 body.studioPage {
     --studio-base: #E0D5CB;
+    --studio-shade-height: 180px;
+    position: relative;
+    isolation: isolate;
     min-height: 100vh;
     min-height: 100svh;
-    background: var(--studio-base);
+    background-color: var(--studio-base);
 }
 
-/* The fixed menu uses the same colour, except while it sits on top of the homepage photo */
+body.studioPage::before,
 body.studioPage .siteHeader:not(.overHero) {
-    background: var(--studio-base);
+    background-color: var(--studio-base);
+    background-image: linear-gradient(to bottom, rgba(39, 33, 28, 0.16), transparent);
+    background-repeat: no-repeat;
+    background-position: center top;
+    background-size: 100% var(--studio-shade-height);
+}
+
+body.studioPage::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+}
+
+@media (max-width: 880px), (orientation: portrait) {
+    body.studioPage {
+        --studio-shade-height: 128px;
+    }
 }
