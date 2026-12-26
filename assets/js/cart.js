@@ -4,9 +4,6 @@ document.addEventListener("DOMContentLoaded", function () {
     const cartItems = readCartItems();
     const catalog = JSON.parse(document.getElementById("cartCatalog").textContent);
     const checkoutButton = document.getElementById("checkout");
-    const hasNewItems = cartItems.some(item => item.productKey);
-    // Never submit new products through the old Midnight Shopify variant map.
-    checkoutButton.disabled = hasNewItems;
     const escape = value => String(value).replace(/[&<>"']/g, char => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
     })[char]);
@@ -37,7 +34,7 @@ document.addEventListener("DOMContentLoaded", function () {
             title: 'YOKED MIDNIGHT DENIM', image: '/assets/images/cartPants.png', price: 200
         };
         const subtotal = product.price * Number(item.quantity);
-        totalItems += item.quantity;
+        totalItems += Number(item.quantity);
         totalPrice += subtotal;
 
         cartHTML += `
@@ -96,307 +93,106 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // CHECKOUT HANDLER (premade + preorder logic)
-    document.getElementById("checkout").addEventListener("click", async function () {
-        const cartItems = readCartItems();
-        if (cartItems.some(item => item.productKey)) return;
-        const accessToken = "152c935098af7d620d360cc0eebcec78"; // Storefront access token
-        const shopifyDomain = "y8hkdv-yg.myshopify.com";
-
-        if (cartItems.length === 0) return;
+    // Ask our server to validate sizes, the release date, and Shopify variant
+    // mappings. Shopify itself enforces the shared Slash inventory at checkout.
+    checkoutButton.addEventListener('click', async function () {
+        const items = readCartItems();
+        if (!items.length || this.disabled) return;
 
         this.disabled = true;
-        this.innerText = "Redirecting...";
-
-        // Premade variant map (same as shop page)
-        const PREMADE_VARIANT_MAP = {
-            "28-30": "gid://shopify/ProductVariant/49386435870953",
-            "28-32": "gid://shopify/ProductVariant/49386435903721",
-            "30-30": "gid://shopify/ProductVariant/49386435936489",
-            "30-32": "gid://shopify/ProductVariant/49386435838185",
-            "32-30": "gid://shopify/ProductVariant/49386435969257",
-            "32-32": "gid://shopify/ProductVariant/49386436002025",
-            "34-30": "gid://shopify/ProductVariant/49386436034793",
-            "34-32": "gid://shopify/ProductVariant/49386436067561",
-        };
-
-        // Single preorder variant
-        const PREORDER_VARIANT_ID = "gid://shopify/ProductVariant/48356125376745"; 
-
-        // Convert each item into Storefront API format
-        const storefrontItems = cartItems.map(item => {
-            const key = `${item.waist}-${item.inseam}`;
-            const mode = item.mode || "premade"; // default premade if old items
-
-            if (mode === "preorder") {
-                // PREORDER MODE: always single variant + attributes
-                return {
-                    quantity: item.quantity,
-                    merchandiseId: PREORDER_VARIANT_ID,
-                    attributes: [
-                        { key: "Waist", value: item.waist },
-                        { key: "Inseam", value: item.inseam }
-                    ]
-                };
-            } else {
-                // PREMADE MODE: use size-specific variant
-                const variantId = PREMADE_VARIANT_MAP[key];
-
-                if (!variantId) {
-                    console.error("No variantId for combo:", key);
-                    return null; // filtered out below
-                }
-
-                return {
-                    quantity: item.quantity,
-                    merchandiseId: variantId,
-                    attributes: [
-                        { key: "Waist", value: item.waist },
-                        { key: "Inseam", value: item.inseam }
-                    ]
-                };
-            }
-        }).filter(Boolean);
-
+        this.textContent = 'Redirecting...';
         try {
-            const response = await fetch(`https://${shopifyDomain}/api/2023-10/graphql.json`, {
-                method: "POST",
+            const preparation = await fetch('/api/checkout-lines.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ items }),
+            });
+            const prepared = await preparation.json();
+            if (!preparation.ok || !Array.isArray(prepared.lines) || !prepared.lines.length) {
+                throw new Error(prepared.error || 'Unable to prepare your cart.');
+            }
+
+            const accessToken = "152c935098af7d620d360cc0eebcec78"; // Existing public Storefront token, not an Admin token.
+            const shopifyDomain = "y8hkdv-yg.myshopify.com";
+            const response = await fetch(`https://${shopifyDomain}/api/2026-10/graphql.json`, {
+                method: 'POST',
                 headers: {
-                    "Content-Type": "application/json",
-                    "X-Shopify-Storefront-Access-Token": accessToken
+                    'Content-Type': 'application/json',
+                    'X-Shopify-Storefront-Access-Token': SHOPIFY_STOREFRONT.accessToken,
                 },
                 body: JSON.stringify({
                     query: `
-                    mutation cartCreate($input: CartInput!) {
-                        cartCreate(input: $input) {
-                            cart {
-                                checkoutUrl
-                            }
-                            userErrors {
-                                field
-                                message
+                        mutation cartCreate($input: CartInput!) {
+                            cartCreate(input: $input) {
+                                cart {
+                                    checkoutUrl
+                                    lines(first: 250) {
+                                        nodes {
+                                            quantity
+                                            attributes { key value }
+                                            merchandise { ... on ProductVariant { id } }
+                                        }
+                                    }
+                                }
+                                userErrors { message }
+                                warnings { code message }
                             }
                         }
-                    }
                     `,
-                    variables: {
-                        input: {
-                            lines: storefrontItems
-                        }
-                    }
-                })
+                    variables: { input: { lines: prepared.lines } },
+                }),
             });
-
-            const data = await response.json();
-            console.log("Full Shopify API Response:", data);
-
-            if (data.data?.cartCreate?.cart?.checkoutUrl) {
-                console.log("Shopify Checkout URL:", data.data.cartCreate.cart.checkoutUrl);
-                localStorage.removeItem("cartItems");
-                window.location.href = data.data.cartCreate.cart.checkoutUrl;
-            } else {
-                alert("Something went wrong creating the cart.");
-
-                const userErrors = data.data?.cartCreate?.userErrors;
-                const topErrors = data.errors;
-
-                if (userErrors && userErrors.length > 0) {
-                    console.error("Shopify userErrors:", userErrors);
-                } else if (topErrors && topErrors.length > 0) {
-                    console.error("Shopify GraphQL top-level errors:", topErrors);
-                } else {
-                    console.error("Unknown Shopify error:", data);
-                }
+            const result = await response.json();
+            if (!response.ok || result.errors?.length) {
+                console.error('Shopify cart request failed:', response.status, result.errors);
+                throw new Error('Unable to reach Shopify checkout. Please try again.');
             }
+            const payload = result.data?.cartCreate;
+            const cart = payload?.cart;
+            if (payload?.userErrors?.length || payload?.warnings?.length) {
+                throw new Error(payload.userErrors?.[0]?.message
+                    || payload.warnings?.[0]?.message
+                    || 'One or more products are unavailable.');
+            }
+
+            // Never redirect to a cart with missing, merged-away, or reduced
+            // selections. Shopify can adjust quantities near sold-out inventory.
+            if (!cart?.checkoutUrl || !checkoutLinesMatch(prepared.lines, cart.lines?.nodes)) {
+                throw new Error('Shopify could not provide every requested item. Please check your cart quantities and try again.');
+            }
+            const checkoutUrl = new URL(cart.checkoutUrl);
+            if (checkoutUrl.protocol !== 'https:') {
+                throw new Error('Invalid checkout link.');
+            }
+
+            // Keep the cart on any failure; only clear it once a verified
+            // Shopify checkout is ready, consistent with the previous flow.
+            localStorage.removeItem('cartItems');
+            window.location.href = checkoutUrl.href;
         } catch (error) {
-            console.error("Network or parsing error:", error);
-            alert("Network error when trying to contact Shopify.");
+            alert(error.message || 'Checkout is temporarily unavailable. Please try again.');
+            this.disabled = false;
+            this.textContent = 'CHECKOUT';
         }
     });
 });
 
-
-
-// document.addEventListener("DOMContentLoaded", function () {
-//     updateCartCount();
-
-//     const cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
-//     const cartStatus = document.querySelector('.cartStatus');
-//     const shopItemsContainer = document.querySelector('.shopItems');
-//     const checkoutBox = document.querySelector('.finalize');
-//     const subtotalDiv = document.querySelector('.subtotal'); 
-
-
-//     if (cartItems.length === 0) {
-//         cartStatus.innerHTML = `<h1>nothing in your cart</h1>`;
-//         return;
-//     } else {
-//         const header = document.getElementById('cartHeader');
-//         const hr = document.createElement('hr');
-//         hr.style.border = '1px solid #000000ff';  // This makes it visible
-//         hr.style.margin = '10px 0';              // Adds space above and below the <hr>
-//         header.insertAdjacentElement('afterend', hr);
-
-//         checkoutBox.style.display = 'flex';
-//     }
-
-
-//     let cartHTML = '';
-//     let totalItems = 0;
-//     let totalPrice = 0;
-    
-//     cartItems.forEach((item, index) => {
-//         const subtotal = 200 * item.quantity;
-//         totalItems += item.quantity;
-//         totalPrice += subtotal;
-//         cartHTML += `
-//             <div class="cartItem" id="cartItem${index}">
-//                 <div class="wrapper">
-//                     <img src="Images/cartPantsv1.png" id="cartItemImg">
-//                     <div class="cartItemInfo">
-//                         <h1>YOKED DENIM</h1>
-//                         <h2>waist: ${item.waist}</h2>
-//                         <h2>inseam: ${item.inseam}</h2>
-//                         <h2>$${subtotal}</h2>
-//                     </div>
-//                 </div>
-//                 <div class="edits">
-//                     <h1><button class="qtyBtn" data-index="${index}" data-action="decrease">−</button>${item.quantity}
-//                     <button class="qtyBtn" data-index="${index}" data-action="increase">+</button></h1>
-//                     <h3 id="killID${index}">REMOVE</h3>
-//                 </div>
-//             </div>
-//         `;
-//     });
-
-
-//     shopItemsContainer.innerHTML = cartHTML;
-
-//     subtotalDiv.innerHTML = `<h2>Subtotal: $${totalPrice}</h2>`;
-
-
-//     document.querySelectorAll('.qtyBtn').forEach(btn => {
-//         btn.addEventListener('click', function () {
-//             const index = parseInt(this.getAttribute('data-index'));
-//             const action = this.getAttribute('data-action');
-
-//             if (action === 'increase') {
-//                 cartItems[index].quantity += 1;
-//             } else if (action === 'decrease' && cartItems[index].quantity > 1) {
-//                 cartItems[index].quantity -= 1;
-//             }
-
-//             localStorage.setItem('cartItems', JSON.stringify(cartItems));
-//             location.reload(); 
-//         });
-//     });
-
-//     cartItems.forEach((item, index) => {
-//         document.getElementById(`killID${index}`).addEventListener('click', () => {
-//             cartItems.splice(index, 1);
-//             localStorage.setItem('cartItems', JSON.stringify(cartItems));
-//             location.reload();
-//         });
-//     });
-
-//     document.getElementById("checkout").addEventListener("click", async function () {
-//         const cartItems = JSON.parse(localStorage.getItem("cartItems")) || [];
-//         const accessToken = "152c935098af7d620d360cc0eebcec78"; // Replace with your Storefront access token
-//         const shopifyDomain = "y8hkdv-yg.myshopify.com"; // Your Shopify .myshopify.com domain
-
-//         if (cartItems.length === 0) return;
-
-//         this.disabled = true;
-//         this.innerText = "Redirecting...";
-
-//         const VARIANT_MAP = {
-//         "28-30": "gid://shopify/ProductVariant/49386435870953",
-//         "28-32": "gid://shopify/ProductVariant/49386435903721",
-//         "30-30": "gid://shopify/ProductVariant/49386435936489",
-//         "30-32": "gid://shopify/ProductVariant/49386435838185",
-//         "32-30": "gid://shopify/ProductVariant/49386435969257",
-//         "32-32": "gid://shopify/ProductVariant/49386436002025",
-//         "34-30": "gid://shopify/ProductVariant/49386436034793",
-//         "34-32": "gid://shopify/ProductVariant/49386436067561",
-//         };
-
-//         // Convert each item into Storefront API format
-//         const storefrontItems = cartItems.map(item => {
-//             const key = `${item.waist}-${item.inseam}`;
-//             const variantId = VARIANT_MAP[key];
-
-//             if (!variantId) {
-//                 console.error("No variantId for combo:", key);
-//                 return null; // or filter it out
-//             }
-
-//             return {
-//                 quantity: item.quantity,
-//                 merchandiseId: variantId,
-//                 attributes: [
-//                     { key: "Waist", value: item.waist },
-//                     { key: "Inseam", value: item.inseam }
-//                 ]
-//             };
-//         }).filter(Boolean); // remove nulls just in case
-
-
-//         try {
-//             const response = await fetch(`https://${shopifyDomain}/api/2023-10/graphql.json`, {
-//             method: "POST",
-//             headers: {
-//                 "Content-Type": "application/json",
-//                 "X-Shopify-Storefront-Access-Token": accessToken
-//             },
-//             body: JSON.stringify({
-//                 query: `
-//                 mutation cartCreate($input: CartInput!) {
-//                     cartCreate(input: $input) {
-//                     cart {
-//                         checkoutUrl
-//                     }
-//                     userErrors {
-//                         field
-//                         message
-//                     }
-//                     }
-//                 }
-//                 `,
-//                 variables: {
-//                 input: {
-//                     lines: storefrontItems
-//                 }
-//                 }
-//             })
-//             });
-
-//             const data = await response.json();
-
-//             // Log the full response
-//             console.log("Full Shopify API Response:", data);
-
-//             // If successful, redirect to checkout
-//             if (data.data?.cartCreate?.cart?.checkoutUrl) {
-//             console.log("Shopify Checkout URL:", data.data.cartCreate.cart.checkoutUrl);
-//             localStorage.removeItem("cartItems");
-//             window.location.href = data.data.cartCreate.cart.checkoutUrl;
-//             } else {
-//             alert("Something went wrong creating the cart.");
-
-//             const userErrors = data.data?.cartCreate?.userErrors;
-//             const topErrors = data.errors;
-
-//             if (userErrors && userErrors.length > 0) {
-//                 console.error("Shopify userErrors:", userErrors);
-//             } else if (topErrors && topErrors.length > 0) {
-//                 console.error("Shopify GraphQL top-level errors:", topErrors);
-//             } else {
-//                 console.error("Unknown Shopify error:", data);
-//             }
-//             }
-//         } catch (error) {
-//             console.error("Network or parsing error:", error);
-//             alert("Network error when trying to contact Shopify.");
-//         }
-//     });
-// });
+// Compare selections by variant ID and attributes, not merely total quantity.
+// Indigo and black share a variant, but remain distinct through Color.
+function checkoutLinesMatch(requested, returned) {
+    if (!Array.isArray(returned)) return false;
+    const tally = (lines, fromShopify) => {
+        const totals = new Map();
+        for (const line of lines) {
+            const id = fromShopify ? line.merchandise?.id : line.merchandiseId;
+            const attributes = (line.attributes || []).map(({ key, value }) => [key, value])
+                .sort((a, b) => a[0].localeCompare(b[0]) || a[1].localeCompare(b[1]));
+            const key = JSON.stringify([id, attributes]);
+            totals.set(key, (totals.get(key) || 0) + Number(line.quantity));
+        }
+        return totals;
+    };
+    const expected = tally(requested, false);
+    const actual = tally(returned, true);
+    return actual.size === expected.size && [...expected].every(([key, quantity]) => actual.get(key) === quantity);
+}

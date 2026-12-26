@@ -44,6 +44,7 @@ foreach ($catalog as $key => $item) {
     </div>
 
     <script type="application/json" id="cartCatalog"><?= json_encode($cartCatalog, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) ?></script>
-    <script src="/assets/js/cart.js?v=5"></script>
+    <script src="/assets/js/shopifyStorefront.js?v=1"></script>
+    <script src="/assets/js/cart.js?v=7"></script>
 </body>
 </html>

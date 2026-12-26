@@ -1,4 +1,4 @@
-// The new products share a gallery and local cart without using legacy Shopify variants.
+// The products share a gallery and local cart.
 const gallery = document.querySelector('.imageContainer[data-images]');
 if (gallery) {
     const images = JSON.parse(gallery.dataset.images);
@@ -37,6 +37,7 @@ if (releaseButton) {
             releaseButton.removeAttribute('aria-label');
             releaseButton.disabled = false;
             clearInterval(timer);
+            releaseButton.dispatchEvent(new Event('release-open'));
             return;
         }
         const days = Math.floor(remaining / 86400);
@@ -99,13 +100,108 @@ function playCartConfirmation() {
 const productForm = document.getElementById('shopForm');
 const addButton = document.getElementById('addToCart');
 let addedFeedbackTimer;
+const stockVariants = productForm?.dataset.stockVariants
+    ? JSON.parse(productForm.dataset.stockVariants) : null;
+let stockState = 'loading';
+let stockAvailability = null;
+let stockRequestPending = false;
+
+function updateStockButton() {
+    if (!stockVariants || !addButton || addButton.classList.contains('releaseCountdown')) return;
+    const waist = productForm.querySelector('input[name="waist"]:checked')?.value;
+    const inseam = productForm.querySelector('input[name="inseam"]:checked')?.value;
+    const variant = stockVariants[`${waist}-${inseam}`];
+    let text = 'ADD TO CART';
+    let disabled = false;
+    let soldOut = false;
+    if (stockState === 'loading') {
+        text = 'CHECKING STOCK...';
+        disabled = true;
+    } else if (stockState === 'error') {
+        text = 'RETRY STOCK CHECK';
+    } else if (!Object.values(stockAvailability).some(Boolean)) {
+        text = 'SOLD OUT';
+        disabled = soldOut = true;
+    } else if (waist && inseam && !stockAvailability[variant]) {
+        text = 'SIZE SOLD OUT';
+        disabled = soldOut = true;
+    }
+    addButton.textContent = text;
+    addButton.disabled = disabled;
+    addButton.classList.toggle('sold-out', soldOut);
+}
+
+async function refreshStock() {
+    if (!stockVariants || stockRequestPending) return;
+    stockRequestPending = true;
+    // Keep the previous confirmed state visible during a background refresh.
+    if (stockState !== 'ready') {
+        stockState = 'loading';
+        updateStockButton();
+    }
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 10000);
+    try {
+        const ids = Object.values(stockVariants);
+        const response = await fetch(SHOPIFY_STOREFRONT.url, {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+                'X-Shopify-Storefront-Access-Token': SHOPIFY_STOREFRONT.accessToken,
+            },
+            cache: 'no-store',
+            signal: controller.signal,
+            body: JSON.stringify({
+                query: 'query ($ids: [ID!]!) { nodes(ids: $ids) { ... on ProductVariant { id availableForSale } } }',
+                variables: { ids },
+            }),
+        });
+        const result = await response.json();
+        const nodes = result.data?.nodes;
+        if (!response.ok || result.errors?.length || !Array.isArray(nodes)) throw new Error('Stock query failed');
+        const availability = Object.fromEntries(nodes.filter(node => node && typeof node.availableForSale === 'boolean')
+            .map(node => [node.id, node.availableForSale]));
+        if (!ids.every(id => Object.hasOwn(availability, id))) throw new Error('Incomplete stock data');
+        stockAvailability = availability;
+        stockState = 'ready';
+    } catch (error) {
+        console.warn('Unable to check Overstock availability:', error);
+        stockState = 'error';
+    } finally {
+        clearTimeout(timeout);
+        stockRequestPending = false;
+        clearTimeout(addedFeedbackTimer);
+        updateStockButton();
+    }
+}
+
 if (productForm && addButton) {
+    if (stockVariants) {
+        productForm.addEventListener('change', () => {
+            clearTimeout(addedFeedbackTimer);
+            updateStockButton();
+        });
+        addButton.addEventListener('release-open', updateStockButton);
+        document.addEventListener('visibilitychange', () => {
+            if (!document.hidden) refreshStock();
+        });
+        setInterval(() => { if (!document.hidden) refreshStock(); }, 60000);
+        refreshStock();
+    }
     addButton.addEventListener('click', () => {
         if (addButton.disabled) return;
+        if (stockVariants && stockState !== 'ready') {
+            refreshStock();
+            return;
+        }
         const waist = productForm.querySelector('input[name="waist"]:checked');
         const inseam = productForm.querySelector('input[name="inseam"]:checked');
         if (!waist || !inseam) {
             alert('Please select both waist and inseam sizes.');
+            return;
+        }
+        if (stockVariants && !stockAvailability[stockVariants[`${waist.value}-${inseam.value}`]]) {
+            updateStockButton();
             return;
         }
         try {
@@ -118,7 +214,8 @@ if (productForm && addButton) {
         addButton.textContent = 'ADDED TO CART';
         clearTimeout(addedFeedbackTimer);
         addedFeedbackTimer = setTimeout(() => {
-            addButton.textContent = 'ADD TO CART';
+            if (stockVariants) updateStockButton();
+            else addButton.textContent = 'ADD TO CART';
         }, 1300);
     });
 }

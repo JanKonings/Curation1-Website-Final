@@ -1,12 +1,16 @@
 <?php
 include __DIR__ . '/../includes/session.php';
 require __DIR__ . '/../includes/catalog.php';
+require __DIR__ . '/../includes/checkout-lines.php';
 $key = $_GET['product'] ?? '';
 if (!is_string($key) || !isset($catalog[$key])) {
     header('Location: /pages/collection.php');
     exit;
 }
 $product = $catalog[$key];
+$waistSizes = $key === 'overstock'
+    ? array_values(array_unique(array_map(fn($size) => (int) explode('-', $size)[0], array_keys(OVERSTOCK_VARIANTS))))
+    : [28, 30, 32, 34, 36];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -24,7 +28,8 @@ $product = $catalog[$key];
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=La+Belle+Aurore&display=swap" rel="stylesheet">
     <script src="/assets/js/cartUtils.js?v=7" defer></script>
-    <script src="/assets/js/productPreview.js?v=5" defer></script>
+    <script src="/assets/js/shopifyStorefront.js?v=1" defer></script>
+    <script src="/assets/js/productPreview.js?v=6" defer></script>
 </head>
 <body class="productPreview studioPage">
     <?php include __DIR__ . '/../includes/site-header.php'; ?>
@@ -53,14 +58,14 @@ $product = $catalog[$key];
                 </div>
                 <p class="galleryCount" aria-live="polite">1 / <?= count($product['images']) ?></p>
             </div>
-            <form id="shopForm" data-product-key="<?= htmlspecialchars($key, ENT_QUOTES) ?>" data-mode="<?= strtolower($product['mode']) ?>" onsubmit="return false">
+            <form id="shopForm" data-product-key="<?= htmlspecialchars($key, ENT_QUOTES) ?>" data-mode="<?= strtolower($product['mode']) ?>" <?php if ($key === 'overstock'): ?>data-stock-variants="<?= htmlspecialchars(json_encode(OVERSTOCK_VARIANTS), ENT_QUOTES, 'UTF-8') ?>"<?php endif; ?> onsubmit="return false">
                 <h1><?= htmlspecialchars($product['title']) ?></h1>
                 <h4>(<?= htmlspecialchars($product['mode']) ?>)</h4>
                 <h2 id="price">$<?= number_format($product['price']) ?> USD</h2>
                 <fieldset class="previewSizes">
                     <legend>waist</legend>
                     <div class="sizeOptions">
-                        <?php foreach ([28, 30, 32, 34, 36] as $size): ?>
+                        <?php foreach ($waistSizes as $size): ?>
                             <input type="radio" name="waist" id="waist<?= $size ?>" value="<?= $size ?>" class="customRadio"><label for="waist<?= $size ?>"><?= $size ?></label>
                         <?php endforeach; ?>
                     </div>
@@ -80,7 +85,7 @@ $product = $catalog[$key];
                     ?>
                     <button type="button" id="addToCart" class="releaseCountdown" data-drop-at="<?= $slashDrop->getTimestamp() * 1000 ?>" disabled aria-label="Countdown to January 1 at noon Pacific time"><?= $countdown ?></button>
                 <?php else: ?>
-                    <button type="button" id="addToCart">ADD TO CART</button>
+                    <button type="button" id="addToCart"<?= $key === 'overstock' ? ' disabled' : '' ?>><?= $key === 'overstock' ? 'CHECKING STOCK...' : 'ADD TO CART' ?></button>
                 <?php endif; ?>
                 <?php if (!empty($product['details'])): ?>
                     <div id="purchaseInfo">
