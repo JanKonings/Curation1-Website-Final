@@ -17,6 +17,7 @@ $catalog = [
         'mode' => 'PREORDER',
         'price' => 200,
         'images' => ['/assets/images/slash/blue/front.webp', '/assets/images/slash/blue/back.webp'],
+        'collectionImage' => '/assets/images/shop/slash-indigo.webp?v=2',
         'details' => [
             '15oz Indigo Slub Denim',
             'straight leg, slight bootcut, made in NYC',
@@ -28,6 +29,7 @@ $catalog = [
         'mode' => 'PREORDER',
         'price' => 200,
         'images' => ['/assets/images/slash/black/front.webp', '/assets/images/slash/black/back.webp'],
+        'collectionImage' => '/assets/images/shop/slash-black.webp?v=2',
         'details' => [
             '22oz Black Bull Slub Denim',
             'straight leg, slight bootcut, made in NYC',
@@ -39,7 +41,7 @@ $catalog = [
         'mode' => 'PREMADE',
         'price' => 200,
         'images' => array_map(fn($n) => "/assets/images/midnight{$n}.webp", range(1, 4)),
-        'collectionImage' => '/assets/images/midnight2.webp',
+        'collectionImage' => '/assets/images/shop/midnight.webp',
         'details' => [
             '14.5oz black bull selvedge denim',
             'fabric and trims sourced from japan',

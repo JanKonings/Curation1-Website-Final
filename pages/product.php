@@ -20,10 +20,10 @@ $waistSizes = $key === 'overstock'
     <title><?= htmlspecialchars($product['title']) ?> | Curation1</title>
     <link rel="icon" href="/favicon.ico">
     <link rel="stylesheet" href="/assets/css/tokens.css?v=3">
-    <link rel="stylesheet" href="/assets/css/siteHeader.css?v=6">
+    <link rel="stylesheet" href="/assets/css/siteHeader.css?v=8">
     <link rel="stylesheet" href="/assets/css/shop.css?v=7">
-    <link rel="stylesheet" href="/assets/css/catalog.css?v=20">
-    <link rel="stylesheet" href="/assets/css/studio.css?v=1">
+    <link rel="stylesheet" href="/assets/css/catalog.css?v=24">
+    <link rel="stylesheet" href="/assets/css/studio.css?v=3">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=La+Belle+Aurore&display=swap" rel="stylesheet">

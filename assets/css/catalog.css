@@ -5,88 +5,83 @@ body {
     color: var(--color-primary);
 }
 
-.collectionPage,
+/* ---- Shop page: cutouts on the cream background, jeans centered in each card, text on the left ---- */
+.collectionPage {
+    padding: calc(var(--header-height) + clamp(24px, 3.5vw, 64px)) var(--page-gutter) var(--space-4xl);
+}
+
+/* Page title for screen readers and search engines only */
+.srOnly {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.collectionGrid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));   /* room for a fourth product */
+    gap: var(--space-2xl) clamp(24px, 4vw, 80px);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.collectionCard {
+    display: block;
+    text-align: left;
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Photos are trimmed to the jeans, so every pair is the same height and sits on the same line */
+.collectionPhoto {
+    display: block;
+    width: 76%;   /* size of the jeans within their column */
+    margin-inline: auto;
+    aspect-ratio: 696 / 960;   /* the widest pair, so none of them get shrunk to fit */
+    max-height: 56vh;
+    max-height: 56svh;
+    object-fit: contain;
+    object-position: center bottom;
+}
+
+.collectionCard h2 {
+    margin: var(--space-md) 0 0;
+    font-size: clamp(20px, 1.6vw, 24px);
+    font-weight: 400;
+    line-height: 1.25;
+}
+
+.collectionCard p {
+    margin: 0;
+    color: var(--color-text-secondary);
+    font-size: clamp(18px, 1.45vw, 22px);
+    line-height: 1.25;
+}
+
+.collectionMode { white-space: nowrap; }
+
+.collectionCard:hover h2 {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 4px;
+}
+
+.collectionCard:focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 8px;
+}
+
+/* ---- Product page ---- */
 .productPage {
     box-sizing: border-box;
     max-width: 1440px;
     margin-inline: auto;
     padding: calc(var(--header-height) + clamp(20px, 3vw, 44px)) var(--page-gutter) 60px;
 }
-
-.collectionPage {
-    --collection-padding: clamp(16px, 3vw, 36px);
-    min-height: 100vh;
-    min-height: 100svh;
-    display: grid;
-    align-content: center;
-    padding-top: calc(var(--header-height) + var(--collection-padding));
-    padding-bottom: var(--collection-padding);
-}
-
-.collectionGrid {
-    --catalog-gap: clamp(16px, 4vw, 60px);
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--catalog-gap);
-    width: 100%;
-    max-width: 1120px;
-    margin-inline: auto;
-}
-
-.collectionCard {
-    display: block;
-    color: inherit;
-    text-decoration: none;
-    min-width: 0;
-}
-
-.collectionPhoto {
-    aspect-ratio: 4 / 5;
-    max-height: min(440px, 52vh);
-    max-height: min(440px, 52svh);
-    overflow: hidden;
-    background: var(--color-panel-cream, #f5f0e9);
-}
-
-.collectionPhoto img {
-    width: 100%;
-    height: 100%;
-    display: block;
-    object-fit: contain;
-    transition: transform var(--transition-normal);
-}
-
-/* Keep both Slash colorways aligned, with clearance below the boots even on hover. */
-.collectionCard--blue .collectionPhoto img,
-.collectionCard--black .collectionPhoto img {
-    scale: 0.91;
-    translate: 0 -4%;
-    transform-origin: center bottom;
-}
-
-.collectionCard--blue .collectionPhoto img {
-    scale: 0.871;
-}
-
-/* The front Yoked shot includes more empty space above than below the jeans. */
-.collectionCard--overstock .collectionPhoto img {
-    scale: 0.92;
-    translate: 0 -6.5%;
-    transform-origin: center;
-}
-
-.collectionCard:hover img { transform: scale(1.035); }
-.collectionCard:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 5px; }
-.collectionCard h2 {
-    margin: 8px 0 0;
-    color: var(--color-accent);
-    font-size: clamp(20px, 2.4vw, 34px);
-    text-wrap: balance;
-    font-weight: 600;
-    line-height: 1.1;
-}
-.collectionMode { font-size: clamp(18px, 2vw, 25px); }
-.collectionPrice { display: block; font-size: clamp(17px, 2vw, 23px); }
 
 /* Compact product layout; navigation already provides the shop link. */
 .productPage {
@@ -177,22 +172,21 @@ body {
     .productPreview #shopForm { width: min(100%, 440px); }
 }
 
+/* Tablets and narrow windows: still four per row, with the jeans using more of their column */
+@media (max-width: 880px) {
+    .collectionPhoto { width: 92%; }
+}
+
+/* Phones: two per row */
 @media (max-width: 700px) {
-    .collectionPage {
-        min-height: 0;
-        align-content: start;
-        padding-bottom: 24px;
-    }
-    /* Switch directly from three columns to one large, centered column. */
+    .collectionPage { padding-inline: clamp(14px, 4vw, 28px); }
     .collectionGrid {
-        grid-template-columns: minmax(0, 1fr);
-        max-width: 440px;
-        gap: 28px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-2xl) var(--space-lg);
     }
-    .collectionPhoto { max-height: none; }
-    .collectionCard h2 { margin-top: 8px; font-size: clamp(28px, 6vw, 38px); }
-    .collectionMode { font-size: clamp(19px, 4.3vw, 25px); }
-    .collectionPrice { font-size: clamp(18px, 4vw, 23px); }
+    .collectionPhoto { width: 86%; max-height: none; }
+    .collectionCard h2 { font-size: 21px; margin-top: 12px; }
+    .collectionCard p { font-size: 19px; }
 }
 
 @media (max-width: 480px) {

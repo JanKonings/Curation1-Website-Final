@@ -13,8 +13,10 @@ body {
 /* ---- Hero ---- */
 .hero {
     position: relative;
-    height: 100vh;
-    height: 100svh;
+    /* A little short of the full screen, so the next section peeks in and hints at scrolling */
+    --scroll-peek: 16px;
+    height: calc(100vh - var(--scroll-peek));
+    height: calc(100svh - var(--scroll-peek));
     min-height: 480px;
     overflow: hidden;
 }
@@ -161,6 +163,12 @@ body {
 
 /* Portrait phones use a centered crop containing only the angled indigo pair. */
 @media (max-width: 700px) and (orientation: portrait) {
+    /* Both menu links sit on the light wall here, so use the normal red */
+    .hasEList--hero .overHero .siteNav a {
+        color: var(--color-accent);
+        text-shadow: none;
+    }
+
     .heroImg {
         object-position: center bottom;
     }
