@@ -88,6 +88,10 @@
                 }),
             });
             const message = await response.text();
+            if (response.status === 409 && message.trim() === 'SMS_CONFLICT') {
+                showStatus('Unable to register this phone number. Try a different number or uncheck SMS consent to join with email only.');
+                return;
+            }
             if (!response.ok || message.trim() !== 'Success') throw new Error('Signup failed');
             form.reset();
             syncPhoneRequirement();

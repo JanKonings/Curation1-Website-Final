@@ -15,9 +15,9 @@ $headerOverHero = true;
     <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=3">
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png?v=3">
     <link rel="stylesheet" type="text/css" href="/assets/css/tokens.css?v=3">
-    <link rel="stylesheet" type="text/css" href="/assets/css/earlyAccess.css?v=16">
+    <link rel="stylesheet" type="text/css" href="/assets/css/earlyAccess.css?v=18">
     <link rel="stylesheet" type="text/css" href="/assets/css/siteHeader.css?v=9">
-    <link rel="stylesheet" type="text/css" href="/assets/css/homepageCSS.css?v=31">
+    <link rel="stylesheet" type="text/css" href="/assets/css/homepageCSS.css?v=32">
     <link rel="stylesheet" href="/assets/css/studio.css?v=7">
     <link rel="preload" as="image" href="/assets/images/heroSlashStudioAutumnPoseBronze.png?v=1" media="(min-width: 701px), (orientation: landscape)">
     <link rel="preload" as="image" href="/assets/images/heroSlashStudioMobile.png?v=1" media="(max-width: 700px) and (orientation: portrait)">
@@ -28,7 +28,7 @@ $headerOverHero = true;
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Cormorant:ital,wght@0,300..700;1,300..700&family=Geist:wght@100..900&family=Hind:wght@300;400;500;600;700&family=La+Belle+Aurore&family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&family=Outfit:wght@100..900&family=Yantramanav:wght@100;300;400;500;700;900&display=swap" rel="stylesheet">
     <script src="/assets/js/cartUtils.js?v=7"></script>
-    <script src="/assets/js/earlyAccessSubmit.js?v=5" defer></script>
+    <script src="/assets/js/earlyAccessSubmit.js?v=6" defer></script>
   
 </head>
 <body class="hasEList hasEList--hero studioPage">

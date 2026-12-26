@@ -115,15 +115,6 @@ body {
     transform: none;
 }
 
-.hasEList--hero .eListPlacement #earlyAccessToggle {
-    text-transform: lowercase;
-}
-
-/* No hover effect */
-.hasEList--hero .eListPlacement #earlyAccessToggle:hover {
-    font-weight: 400;
-}
-
 /* ---- Tablet: 700px ---- stack the hero text, logo and button */
 @media (max-width: 700px) {
     .hero {

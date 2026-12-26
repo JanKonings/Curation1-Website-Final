@@ -1,4 +1,7 @@
 <?php
+// SiteGround must not serve a stale pre-drop version of these pages.
+header('Cache-Control: no-store, no-cache, must-revalidate, max-age=0');
+
 // The release time is defined once and is independent of the server's timezone.
 $slashDrop = new DateTimeImmutable('2027-01-01 12:00:00', new DateTimeZone('America/Los_Angeles'));
 // Local UI testing only. The ignored marker is never part of the deployed code,

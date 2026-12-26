@@ -1,4 +1,4 @@
-/* Shared E-LIST trigger: same dimensions across all pages, with a hero color variant. */
+/* Shared E-LIST trigger: landing and homepage use the same red button. */
 .hasEList { position: relative; }
 .eListPlacement {
     position: absolute;
@@ -18,25 +18,15 @@
     cursor: pointer;
     white-space: nowrap;
 }
-/* Landing-page button echoes the black, italic SHOP artwork at a smaller scale. */
-.hasEList--landing .eListPlacement #earlyAccessToggle {
-    border: 2px solid var(--color-primary);
-    background: var(--color-bg-white);
-    color: var(--color-primary);
-    font: italic 400 clamp(16px, 1.6vw, 22px)/1.15 Georgia, "Times New Roman", serif;
-    padding: 5px 10px;
-    min-height: 36px;
-}
-.hasEList--landing .eListPlacement #earlyAccessToggle:hover {
-    font-weight: 400;
-    background: #f1f1f1;
-}
-
+.hasEList--landing .eListPlacement #earlyAccessToggle,
 .hasEList--hero .eListPlacement #earlyAccessToggle {
     background: var(--color-accent);
     color: var(--color-bg-white);
+    text-transform: lowercase;
 }
 .eListPlacement #earlyAccessToggle:hover { font-weight: 700; }
+.hasEList--landing .eListPlacement #earlyAccessToggle:hover,
+.hasEList--hero .eListPlacement #earlyAccessToggle:hover { font-weight: 400; }
 .eListPlacement #earlyAccessToggle:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 3px; }
 
 /* Native modal behavior, styled to match the original signup design. */
@@ -85,6 +75,8 @@ body.eListOpen { overflow: hidden; }
     display: block;
     width: 85%;
     height: auto;
+    aspect-ratio: 1;
+    object-fit: contain;
 }
 .earlyAccess .eListClose {
     position: absolute;
@@ -114,7 +106,7 @@ body.eListOpen { overflow: hidden; }
 }
 .earlyAccess #curationHead {
     margin: 0 0 32px;
-    color: var(--color-primary);
+    color: var(--color-accent);
     font: 400 35px/1.2 var(--font-accent);
     text-align: center;
 }
@@ -193,7 +185,7 @@ body.eListOpen { overflow: hidden; }
     height: 15px;
     flex: 0 0 15px;
     margin: 2px 0 0;
-    accent-color: var(--color-primary);
+    accent-color: var(--color-accent);
     cursor: pointer;
 }
 .earlyAccess .textCol {
@@ -208,13 +200,13 @@ body.eListOpen { overflow: hidden; }
     border: none;
     border-radius: var(--radius-pill);
     margin: 16px 0 0;
-    background: var(--color-btn-secondary);
+    background: var(--color-accent);
     color: var(--color-bg-white);
     font: 400 17px/1.2 var(--font-primary);
     cursor: pointer;
     padding: 12px;
 }
-.earlyAccess #earlyAccessButton:hover:not(:disabled) { background: var(--color-primary); }
+.earlyAccess #earlyAccessButton:hover:not(:disabled) { background: var(--color-accent-hover); }
 .earlyAccess #earlyAccessButton:disabled { opacity: 0.65; cursor: wait; }
 .earlyAccess .eListStatus {
     width: 90%;

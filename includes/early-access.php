@@ -3,7 +3,7 @@
     <div class="earlyAccessForm">
         <button type="button" id="close" class="eListClose" aria-label="Close E-LIST">X</button>
         <div id="sideImgBox">
-            <img src="/assets/images/logoBlack.png?v=3" id="sideImg" width="1440" height="1440" alt="Curation1">
+            <img src="/assets/images/logoRed.webp" id="sideImg" width="800" height="580" alt="Curation1">
         </div>
         <form id="signupForm" action="/api/brevo-signup.php" method="post" novalidate>
             <h2 id="curationHead">curation1</h2>

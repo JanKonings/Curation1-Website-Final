@@ -10,12 +10,12 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3">
     <link rel="stylesheet" href="/assets/css/tokens.css?v=3">
     <link rel="stylesheet" href="/assets/css/preShop.css?v=11">
-    <link rel="stylesheet" href="/assets/css/earlyAccess.css?v=16">
+    <link rel="stylesheet" href="/assets/css/earlyAccess.css?v=18">
     <link rel="stylesheet" href="/assets/css/studio.css?v=7">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=La+Belle+Aurore&display=swap" rel="stylesheet">
-    <script src="/assets/js/earlyAccessSubmit.js?v=5" defer></script>
+    <script src="/assets/js/earlyAccessSubmit.js?v=6" defer></script>
     <script src="/assets/js/index.js?v=5" defer></script>
 </head>
 <body class="hasEList hasEList--landing studioPage">

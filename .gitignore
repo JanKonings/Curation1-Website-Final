@@ -64,6 +64,8 @@ node_modules/
 
 # dotenv environment variables file
 .env
+# Local PHP credentials. PHP executes this file instead of serving the key as text.
+/.env.php
 
 # dataconnect generated files
 .dataconnect
