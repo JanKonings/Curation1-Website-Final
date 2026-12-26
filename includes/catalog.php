@@ -40,7 +40,8 @@ $catalog = [
         'title' => 'YOKE MIDNIGHT OVERSTOCK',
         'mode' => 'PREMADE',
         'price' => 200,
-        'images' => array_map(fn($n) => "/assets/images/midnight{$n}.webp", range(1, 4)),
+        // Web-ready gallery copies; the full-resolution originals stay intact.
+        'images' => array_map(fn($n) => "/assets/images/midnight/gallery{$n}.webp", range(1, 4)),
         'collectionImage' => '/assets/images/shop/midnight.webp',
         'details' => [
             '14.5oz black bull selvedge denim',
