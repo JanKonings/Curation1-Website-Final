@@ -13,4 +13,6 @@
             <span id="headerCartCount">0</span>
         </a>
     </div>
+    <canvas class="navNinja" width="144" height="102" aria-hidden="true"></canvas>
 </header>
+<script src="/assets/js/ninjaPeek.js?v=2" defer></script>

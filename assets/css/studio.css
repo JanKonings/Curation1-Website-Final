@@ -1,6 +1,14 @@
 /* Shared beige backdrop with the original soft navigation shade. */
-body.studioPage {
+:root {
     --studio-base: #E8E0D8;
+}
+
+/* Give browser chrome a matching fallback when it cannot show page content. */
+html:has(body.studioPage) {
+    background-color: var(--studio-base);
+}
+
+body.studioPage {
     --studio-shade-height: 180px;
     position: relative;
     isolation: isolate;
@@ -29,5 +37,17 @@ body.studioPage::before {
 @media (max-width: 880px), (orientation: portrait) {
     body.studioPage {
         --studio-shade-height: 128px;
+    }
+}
+
+/* Extend otherwise short mobile pages through the browser-controls height.
+   The individual page layouts still center themselves using 100svh. */
+@media (max-width: 880px) and (orientation: portrait) {
+    body.studioPage {
+        min-height: 100lvh;
+    }
+
+    .hasEList--landing .eListPlacement {
+        position: fixed;
     }
 }

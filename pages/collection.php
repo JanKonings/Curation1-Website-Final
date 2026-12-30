@@ -8,11 +8,14 @@ require __DIR__ . '/../includes/catalog.php';
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Shop | Curation1</title>
-    <link rel="icon" href="/favicon.ico">
+    <link rel="icon" href="/favicon.ico?v=4" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4">
     <link rel="stylesheet" href="/assets/css/tokens.css?v=3">
-    <link rel="stylesheet" href="/assets/css/siteHeader.css?v=9">
+    <link rel="stylesheet" href="/assets/css/siteHeader.css?v=10">
     <link rel="stylesheet" href="/assets/css/catalog.css?v=31">
-    <link rel="stylesheet" href="/assets/css/studio.css?v=7">
+    <link rel="stylesheet" href="/assets/css/studio.css?v=8">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=La+Belle+Aurore&display=swap" rel="stylesheet">

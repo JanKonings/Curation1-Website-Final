@@ -26,6 +26,15 @@
     background-color: transparent;
 }
 
+.navNinja {
+    position: absolute;
+    top: 0;
+    right: clamp(80px, 23vw, 380px);
+    width: 48px;
+    height: 34px;
+    pointer-events: none;
+}
+
 .siteLogo {
     display: flex;
     align-items: center;

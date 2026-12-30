@@ -19,10 +19,10 @@ $catalog = [
         'title' => 'SLASH DENIM INDIGO',
         'mode' => 'PREORDER',
         'price' => 200,
-        'images' => ['/assets/images/slash/blue/front.webp', '/assets/images/slash/blue/back.webp'],
+        'images' => ['/assets/images/slash/blue/front.webp', '/assets/images/slash/blue/back.webp', '/assets/images/slash/size-chart-indigo.webp?v=1'],
         'collectionImage' => '/assets/images/shop/slash-indigo.webp?v=2',
         'details' => [
-            '15oz Indigo Slub Denim',
+            '15oz Indigo Slub Selvedge Denim',
             'straight leg, slight bootcut, made in NYC',
             'Preorder, please allow 8-10 weeks for shipping',
         ],
@@ -30,13 +30,13 @@ $catalog = [
     'black' => [
         'title' => 'SLASH DENIM BLACK',
         'mode' => 'PREORDER',
-        'price' => 200,
-        'images' => ['/assets/images/slash/black/front.webp', '/assets/images/slash/black/back.webp'],
+        'price' => 220,
+        'images' => ['/assets/images/slash/black/front.webp', '/assets/images/slash/black/back.webp', '/assets/images/slash/size-chart.webp?v=1'],
         'collectionImage' => '/assets/images/shop/slash-black.webp?v=2',
         'details' => [
-            '22oz Black Bull Slub Denim',
+            '22oz Black Bull Slub Selvedge Denim',
             'straight leg, slight bootcut, made in NYC',
-            'Preorder, please allow 8-10 weeks for shipping',
+            'Preorder, please allow 10-12 weeks for shipping',
         ],
     ],
     'overstock' => [

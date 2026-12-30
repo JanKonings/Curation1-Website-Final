@@ -4,15 +4,15 @@
 <html>
 <head>
     <title>About Us</title>
-    <link rel="icon" href="/favicon.ico" type="image/x-icon">
-    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3">
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=3">
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=3">
+    <link rel="icon" href="/favicon.ico?v=4" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <link rel="stylesheet" type="text/css" href="/assets/css/tokens.css?v=3">
     <link rel="stylesheet" type="text/css" href="/assets/css/aboutUs.css?v=12">
-    <link rel="stylesheet" type="text/css" href="/assets/css/siteHeader.css?v=9">
-    <link rel="stylesheet" href="/assets/css/studio.css?v=7">
+    <link rel="stylesheet" type="text/css" href="/assets/css/siteHeader.css?v=10">
+    <link rel="stylesheet" href="/assets/css/studio.css?v=8">
     <script src="https://code.jquery.com/jquery-3.7.1.js" integrity="sha256-eKhayi8LEQwp4NKxN+CfCh+3qOVUtJn3QNZ0TciWLP4=" crossorigin="anonymous"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

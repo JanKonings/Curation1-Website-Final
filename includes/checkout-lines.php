@@ -1,6 +1,10 @@
 <?php
-// Both Slash colorways consume one unit from the same Shopify inventory item.
-const SLASH_PREORDER_VARIANT = 'gid://shopify/ProductVariant/68968609972457';
+// Independently priced Shopify bundles, each configured to consume one unit
+// from the original Slash preorder inventory pool in Shopify.
+const SLASH_PREORDER_VARIANTS = [
+    'blue' => 'gid://shopify/ProductVariant/69121350041833',
+    'black' => 'gid://shopify/ProductVariant/69121358430441',
+];
 
 // Original Yoke Midnight premade variant IDs, confirmed against Shopify's product JSON.
 // Unmapped sizes (including waist 36) must not be submitted.
@@ -45,7 +49,7 @@ function buildCheckoutLines(array $items, bool $released): array
             if ($slashTotal > 500) {
                 throw new DomainException('Slash preorders are limited to 500 pairs in total.');
             }
-            $variant = SLASH_PREORDER_VARIANT;
+            $variant = SLASH_PREORDER_VARIANTS[$key];
             $attributes = [
                 ['key' => 'Color', 'value' => $key === 'blue' ? 'Indigo' : 'Black'],
                 ['key' => 'Waist', 'value' => (string) $waist],

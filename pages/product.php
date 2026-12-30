@@ -8,9 +8,14 @@ if (!is_string($key) || !isset($catalog[$key])) {
     exit;
 }
 $product = $catalog[$key];
+// The final gallery slide is the product-specific measurement chart.
+$sizeChart = $product['images'][array_key_last($product['images'])];
 $waistSizes = $key === 'overstock'
     ? array_values(array_unique(array_map(fn($size) => (int) explode('-', $size)[0], array_keys(OVERSTOCK_VARIANTS))))
     : [28, 30, 32, 34, 36];
+// Midnight uses size-specific inventory. Every size of a Slash color uses
+// the same Shopify bundle, whose inventory is backed by the shared pool.
+$stockVariants = $key === 'overstock' ? OVERSTOCK_VARIANTS : ['all' => SLASH_PREORDER_VARIANTS[$key]];
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -18,18 +23,21 @@ $waistSizes = $key === 'overstock'
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title><?= htmlspecialchars($product['title']) ?> | Curation1</title>
-    <link rel="icon" href="/favicon.ico">
+    <link rel="icon" href="/favicon.ico?v=4" type="image/x-icon">
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=4">
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=4">
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=4">
     <link rel="stylesheet" href="/assets/css/tokens.css?v=3">
-    <link rel="stylesheet" href="/assets/css/siteHeader.css?v=9">
+    <link rel="stylesheet" href="/assets/css/siteHeader.css?v=10">
     <link rel="stylesheet" href="/assets/css/shop.css?v=7">
-    <link rel="stylesheet" href="/assets/css/catalog.css?v=31">
-    <link rel="stylesheet" href="/assets/css/studio.css?v=7">
+    <link rel="stylesheet" href="/assets/css/catalog.css?v=37">
+    <link rel="stylesheet" href="/assets/css/studio.css?v=8">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=La+Belle+Aurore&display=swap" rel="stylesheet">
     <script src="/assets/js/cartUtils.js?v=7" defer></script>
     <script src="/assets/js/shopifyStorefront.js?v=1" defer></script>
-    <script src="/assets/js/productPreview.js?v=7" defer></script>
+    <script src="/assets/js/productPreview.js?v=13" defer></script>
 </head>
 <body class="productPreview studioPage<?= $key === 'overstock' ? ' productPreview--midnight' : '' ?>">
     <?php include __DIR__ . '/../includes/site-header.php'; ?>
@@ -54,7 +62,7 @@ $waistSizes = $key === 'overstock'
                 </div>
                 <p class="galleryCount" aria-live="polite">1 / <?= count($product['images']) ?></p>
             </div>
-            <form id="shopForm" data-product-key="<?= htmlspecialchars($key, ENT_QUOTES) ?>" data-mode="<?= strtolower($product['mode']) ?>" <?php if ($key === 'overstock'): ?>data-stock-variants="<?= htmlspecialchars(json_encode(OVERSTOCK_VARIANTS), ENT_QUOTES, 'UTF-8') ?>"<?php endif; ?> onsubmit="return false">
+            <form id="shopForm" data-product-key="<?= htmlspecialchars($key, ENT_QUOTES) ?>" data-mode="<?= strtolower($product['mode']) ?>" data-stock-variants="<?= htmlspecialchars(json_encode($stockVariants), ENT_QUOTES, 'UTF-8') ?>" onsubmit="return false">
                 <h1><?= htmlspecialchars($product['title']) ?></h1>
                 <h4>(<?= htmlspecialchars($product['mode']) ?>)</h4>
                 <h2 id="price">$<?= number_format($product['price'], 2) ?> USD</h2>
@@ -74,15 +82,16 @@ $waistSizes = $key === 'overstock'
                         <?php endforeach; ?>
                     </div>
                 </fieldset>
-                <?php if (!$slashReleased): ?>
+                <?php if ($localReleasePreview || !$slashReleased): ?>
                     <?php
-                    $remaining = max(0, $slashDrop->getTimestamp() - time());
+                    $remaining = $localReleasePreview ? 2 : max(0, $slashDrop->getTimestamp() - time());
                     $countdown = sprintf('%02d:%02d:%02d:%02d', intdiv($remaining, 86400), intdiv($remaining % 86400, 3600), intdiv($remaining % 3600, 60), $remaining % 60);
                     ?>
-                    <button type="button" id="addToCart" class="releaseCountdown" data-drop-at="<?= $slashDrop->getTimestamp() * 1000 ?>" disabled aria-label="Countdown to January 1 at noon Pacific time"><?= $countdown ?></button>
+                    <button type="button" id="addToCart" class="releaseCountdown" data-drop-at="<?= $slashDrop->getTimestamp() * 1000 ?>"<?= $localReleasePreview ? ' data-preview-countdown-ms="2000"' : '' ?> disabled aria-label="Countdown to January 1 at noon Pacific time"><?= $countdown ?></button>
                 <?php else: ?>
-                    <button type="button" id="addToCart"<?= $key === 'overstock' ? ' disabled' : '' ?>><?= $key === 'overstock' ? 'CHECKING STOCK...' : 'ADD TO CART' ?></button>
+                    <button type="button" id="addToCart" disabled>CHECKING STOCK...</button>
                 <?php endif; ?>
+                <button type="button" id="openSizeChart" aria-haspopup="dialog" aria-controls="sizeChartDialog">size chart</button>
                 <?php if (!empty($product['details'])): ?>
                     <div id="purchaseInfo">
                         <?php foreach ($product['details'] as $line): ?>
@@ -93,5 +102,17 @@ $waistSizes = $key === 'overstock'
             </form>
         </div>
     </main>
+    <dialog id="sizeChartDialog" aria-labelledby="sizeChartTitle">
+        <div class="sizeChartPanel">
+            <header class="sizeChartHeader">
+                <h2 id="sizeChartTitle">size chart</h2>
+                <button type="button" id="closeSizeChart" aria-label="Close size chart" autofocus>&times;</button>
+            </header>
+            <div class="sizeChartArt">
+                <img class="sizeChartImage" data-src="<?= htmlspecialchars($sizeChart, ENT_QUOTES, 'UTF-8') ?>" alt="<?= htmlspecialchars($product['title'], ENT_QUOTES, 'UTF-8') ?> size chart and measurements">
+                <canvas class="sizeChartNinja" width="480" height="300" aria-hidden="true"></canvas>
+            </div>
+        </div>
+    </dialog>
 </body>
 </html>

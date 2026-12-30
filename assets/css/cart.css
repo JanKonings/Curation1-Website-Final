@@ -130,6 +130,25 @@ body {
     color: var(--color-text-muted);
 }
 
+.cartStatus--empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: clamp(52px, 15vh, 160px);
+    text-align: center;
+}
+
+.cartNinja {
+    display: block;
+    width: clamp(120px, 15vw, 175px);
+    height: auto;
+    pointer-events: none;
+}
+.cartNinjaButton { border: 0; padding: 0; background: transparent; cursor: pointer; }
+.cartNinjaButton:focus-visible { outline: 2px solid var(--color-accent); outline-offset: 4px; }
+
+.cartStatus--empty h1 { margin: 0; }
+
 .cartContainer {
     padding-left: var(--page-gutter);
     padding-right: var(--page-gutter);

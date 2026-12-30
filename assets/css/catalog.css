@@ -175,6 +175,85 @@ body {
 .productPreview #shopForm h2 { font-size: clamp(23px, 1.7vw, 31px); font-weight: 400; }
 .previewSizes { border: 0; margin: 0; padding: 0; min-width: 0; }
 .previewSizes legend { font-size: clamp(21px, 1.55vw, 28px); color: var(--color-text-secondary); }
+#openSizeChart {
+    border: 0;
+    background: none;
+    padding: 0 2px;
+    min-height: 34px;
+    align-self: flex-start;
+    margin: -8px 0 8px;
+    white-space: nowrap;
+    color: var(--product-accent);
+    font: inherit;
+    font-size: clamp(21px, 1.5vw, 26px);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+}
+#openSizeChart:hover { color: var(--product-accent-hover); }
+#openSizeChart:focus-visible, #closeSizeChart:focus-visible { outline: 2px solid var(--product-accent); outline-offset: 3px; }
+#sizeChartDialog {
+    /* Match the chart proportions, reserving room for the header and margins. */
+    --chart-ratio: 0.85;
+    --chart-height: calc(100vh - 100px);
+    --chart-height: calc(100dvh - 100px);
+    box-sizing: border-box;
+    width: min(94vw, 620px, calc(var(--chart-height) * var(--chart-ratio) + 16px));
+    max-width: none;
+    max-height: calc(100vh - 24px);
+    max-height: calc(100dvh - 24px);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-md);
+    background: var(--color-panel-cream);
+    color: var(--product-accent);
+    overflow: hidden;
+    overscroll-behavior: contain;
+    font-family: var(--font-primary);
+}
+.productPreview--midnight #sizeChartDialog { --chart-ratio: 0.646; }
+#sizeChartDialog::backdrop { background: var(--color-overlay); }
+html:has(#sizeChartDialog[open]) { overflow: hidden; }
+.sizeChartHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--color-panel-cream);
+    padding: 8px clamp(12px, 2.5vw, 24px);
+}
+.sizeChartHeader h2 { font-size: 28px; font-weight: 600; margin: 0; }
+.sizeChartArt { position: relative; }
+.sizeChartNinja {
+    position: absolute;
+    display: block;
+    width: 28%;
+    height: auto;
+    right: 1%;
+    bottom: 41.8%;
+    pointer-events: none;
+}
+.productPreview--midnight .sizeChartNinja { width: 22%; bottom: 45%; }
+#closeSizeChart {
+    display: grid;
+    place-items: center;
+    border: 0;
+    background: transparent;
+    color: inherit;
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+    font: 32px/1 var(--font-system);
+    cursor: pointer;
+}
+.sizeChartImage {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    height: auto;
+    max-height: calc(var(--chart-height) + 12px);
+    padding: 0 8px 12px;
+    object-fit: contain;
+}
 .previewSizes .sizeOptions { flex-wrap: wrap; }
 .productPreview .customRadio { display: block; position: absolute; width: 1px; height: 1px; opacity: 0; }
 .productPreview .customRadio:focus-visible + label { outline: 2px solid var(--product-accent); outline-offset: 3px; }
@@ -231,6 +310,7 @@ body {
     .productPreview .previewSizes { width: 100%; }
     .productPreview .previewSizes legend { margin-inline: auto; }
     .productPreview .previewSizes .sizeOptions { justify-content: center; }
+    .productPreview #openSizeChart { align-self: center; }
 }
 
 /* Phones: switch all three products to one centered column. */

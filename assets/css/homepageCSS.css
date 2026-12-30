@@ -81,8 +81,35 @@ body {
 
 .heroLogo {
     display: block;
+    position: relative;
     width: clamp(178px, 17vw, 272px);
     height: auto;
+    /* Trace the eye in the original 800 × 580 artwork, preserving the lips. */
+    --eye-outline: 25.8% 46.6%, 27.3% 40.8%, 30.2% 37.4%, 33.5% 36.1%, 37.5% 36.5%, 39.8% 37.8%, 41.3% 35.7%, 44% 32.8%, 47% 30.5%, 51% 29.2%, 55.5% 29.2%, 60% 31%, 63.6% 34.5%, 66.5% 39%, 68.7% 45%, 69.2% 51.5%, 68.5% 58%, 66.7% 63%, 64% 67.5%, 60.2% 71%, 55.8% 72.5%, 51.2% 72.5%, 47% 71.4%, 42.6% 68.5%, 39.5% 64%, 38% 62.5%, 35% 63.8%, 30.8% 62%, 27.4% 58%, 25.8% 52%;
+}
+
+.heroLogo img { display: block; width: 100%; height: auto; }
+.heroLogo .heroLogoEye { position: absolute; inset: 0; visibility: hidden; pointer-events: none; }
+
+/* Only separate the eye during a blink. At rest, show the untouched logo. */
+@supports (clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%)) {
+    .heroLogo.is-blinking .heroLogoBase {
+        clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0, var(--eye-outline), 25.8% 46.6%, 0 0);
+    }
+    .heroLogo.is-blinking .heroLogoEye {
+        visibility: visible;
+        clip-path: polygon(var(--eye-outline));
+        transform-origin: 48% 51%;
+        animation: heroEyeBlink 220ms ease-in-out both;
+    }
+}
+@keyframes heroEyeBlink {
+    0%, 100% { transform: scaleY(1); }
+    44%, 56% { transform: scaleY(0.035); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .heroLogo.is-blinking .heroLogoBase { clip-path: none; }
+    .heroLogo.is-blinking .heroLogoEye { visibility: hidden; animation: none; }
 }
 
 .heroShop {
@@ -163,6 +190,28 @@ body {
 
 /* Portrait phones use a centered crop containing only the angled indigo pair. */
 @media (max-width: 700px) and (orientation: portrait) {
+    /* Continue the studio floor behind the browser toolbar, without zooming
+       into the jeans or moving the original content below the visible center. */
+    html:has(body.hasEList--hero),
+    body.hasEList--hero.studioPage {
+        background-color: #D9CEC4;
+    }
+
+    .hero {
+        height: 100lvh;
+        background: linear-gradient(90deg, #DDD2CA, #D9CEC4 30%, #D9CCC4 50%, #DCD1C7 70%, #DBCFC4);
+    }
+
+    .heroPicture {
+        height: max(100svh, 560px);
+        -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 12px), transparent);
+        mask-image: linear-gradient(to bottom, #000 calc(100% - 12px), transparent);
+    }
+
+    .heroContent {
+        top: calc(max(50svh, 280px) + var(--header-height) / 2 - 24px);
+    }
+
     .heroImg {
         object-position: center bottom;
     }
